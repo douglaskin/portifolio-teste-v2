@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Douglas Kin | Analista de Dados · Logística & Comex</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #070b14;
+  --bg2:     #0d1220;
+  --bg3:     #111827;
+  --blue:    #1d8cf8;
+  --cyan:    #00e5c3;
+  --orange:  #f97316;
+  --text:    #e8f0ff;
+  --text2:   #6b7fa3;
+  --border:  rgba(29,140,248,0.15);
+  --card:    rgba(13,18,32,0.9);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.9rem 3rem;
+  background: rgba(7,11,20,0.88);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem; letter-spacing: 0.12em;
+  color: var(--blue);
+}
+.nav-logo span { color: var(--cyan); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text2);
+  text-decoration: none; letter-spacing: 0.1em;
+  transition: color 0.2s; cursor: pointer;
+  text-transform: uppercase;
+}
+.nav-links a:hover { color: var(--cyan); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 7rem 3rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 50%, rgba(29,140,248,0.10) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 30%, rgba(0,229,195,0.07) 0%, transparent 70%);
+}
+.grid-lines {
+  position: absolute; inset: 0; opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(29,140,248,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29,140,248,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.data-dots {
+  position: absolute; right: 5%; top: 15%;
+  display: grid; grid-template-columns: repeat(8, 14px); gap: 12px;
+  opacity: 0.25;
+}
+.data-dot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--blue);
+  animation: blink 3s infinite;
+}
+.data-dot:nth-child(odd) { animation-delay: 1.5s; background: var(--cyan); }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.1} }
+
+.hero-inner { position: relative; max-width: 820px; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--cyan);
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-tag::before {
+  content: '';
+  width: 28px; height: 1px; background: var(--cyan);
+}
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
+  line-height: 0.95; letter-spacing: 0.02em;
+  margin-bottom: 0.4rem;
+}
+h1 .blue { color: var(--blue); }
+h1 .cyan { color: var(--cyan); }
+.hero-title-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+  color: var(--text2); letter-spacing: 0.12em;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+.hero-pipe { color: var(--blue); margin: 0 0.5rem; }
+.hero-desc {
+  font-size: 1rem; color: var(--text2);
+  max-width: 580px; line-height: 1.85;
+  margin-bottom: 2.5rem;
+  border-left: 2px solid var(--blue);
+  padding-left: 1.2rem;
+}
+.hero-btns { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--blue); color: #fff;
+  border: none; padding: 0.7rem 1.6rem;
+  border-radius: 6px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.03em;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #1577d4; transform: translateY(-2px); }
+.btn-outline {
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border);
+  padding: 0.7rem 1.6rem; border-radius: 6px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  text-decoration: none; display: inline-block;
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.btn-cyan {
+  background: transparent; color: var(--cyan);
+  border: 1px solid rgba(0,229,195,0.35);
+  padding: 0.7rem 1.6rem; border-radius: 6px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  text-decoration: none; display: inline-block;
+}
+.btn-cyan:hover { background: rgba(0,229,195,0.08); }
+
+/* ── STATS ── */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat {
+  padding: 2rem 2.5rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.stat:last-child { border-right: none; }
+.stat-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem; color: var(--blue);
+  display: block; line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.stat-l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* ── SECTIONS BASE ── */
+section {
+  padding: 5.5rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+.sec-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--cyan); text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+.sec-sub {
+  color: var(--text2); font-size: 0.9rem;
+  max-width: 520px; margin-bottom: 3.5rem;
+}
+
+/* ── EXPERIÊNCIA ── */
+.exp-timeline { position: relative; padding-left: 2rem; }
+.exp-timeline::before {
+  content: ''; position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: var(--border);
+}
+.exp-item {
+  position: relative; margin-bottom: 3rem;
+  padding-left: 1.5rem;
+}
+.exp-dot {
+  position: absolute; left: -2.5rem; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px rgba(29,140,248,0.2);
+}
+.exp-dot.current { background: var(--cyan); box-shadow: 0 0 0 3px rgba(0,229,195,0.2); }
+.exp-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.exp-role {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem; font-weight: 600;
+  color: var(--text);
+}
+.exp-company {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--blue);
+  letter-spacing: 0.08em;
+}
+.exp-period {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  background: rgba(29,140,248,0.08);
+  border: 1px solid var(--border);
+  padding: 3px 10px; border-radius: 20px;
+  white-space: nowrap;
+}
+.exp-period.current-badge {
+  color: var(--cyan);
+  background: rgba(0,229,195,0.08);
+  border-color: rgba(0,229,195,0.25);
+}
+.exp-list {
+  list-style: none; margin-bottom: 1rem;
+}
+.exp-list li {
+  font-size: 13.5px; color: var(--text2);
+  padding: 3px 0 3px 1.2rem;
+  position: relative;
+}
+.exp-list li::before {
+  content: '›'; position: absolute; left: 0;
+  color: var(--blue); font-weight: 700;
+}
+.exp-results {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 0.75rem;
+}
+.result-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.05em;
+  padding: 4px 10px; border-radius: 4px;
+  background: rgba(0,229,195,0.07);
+  border: 1px solid rgba(0,229,195,0.18);
+  color: var(--cyan);
+}
+
+/* ── HABILIDADES ── */
+.skills-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.skills-col { display: flex; flex-direction: column; gap: 1.5rem; }
+.skill-group {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+}
+.skill-group-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  color: var(--blue); text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.skill-group-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--border);
+}
+.skill-row {
+  display: flex; align-items: center;
+  gap: 12px; margin-bottom: 0.85rem;
+}
+.skill-row:last-child { margin-bottom: 0; }
+.skill-name {
+  font-size: 13px; font-weight: 500;
+  min-width: 130px; color: var(--text);
+}
+.skill-stars {
+  display: flex; gap: 4px; flex: 1;
+}
+.star {
+  width: 18px; height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,0.08);
+  transition: background 0.3s;
+}
+.star.on { background: var(--blue); }
+.star.on.cyan-star { background: var(--cyan); }
+.skill-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  min-width: 80px; text-align: right;
+  letter-spacing: 0.04em;
+}
+
+/* ── PROJETOS ── */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+.proj-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.75rem;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  opacity: 0; transition: opacity 0.3s;
+}
+.proj-card:hover { border-color: rgba(29,140,248,0.4); transform: translateY(-4px); }
+.proj-card:hover::before { opacity: 1; }
+.proj-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 0.75rem;
+}
+.proj-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.12em;
+  padding: 3px 9px; border-radius: 20px;
+  text-transform: uppercase;
+}
+.t-bi   { background: rgba(29,140,248,0.12); color: var(--blue); border: 1px solid rgba(29,140,248,0.22); }
+.t-exc  { background: rgba(0,229,195,0.10); color: var(--cyan); border: 1px solid rgba(0,229,195,0.22); }
+.t-pq   { background: rgba(249,115,22,0.10); color: var(--orange); border: 1px solid rgba(249,115,22,0.22); }
+.t-vba  { background: rgba(139,92,246,0.10); color: #a78bfa; border: 1px solid rgba(139,92,246,0.22); }
+.t-ia   { background: rgba(236,72,153,0.10); color: #f472b6; border: 1px solid rgba(236,72,153,0.22); }
+.proj-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; color: rgba(29,140,248,0.12);
+  line-height: 1;
+}
+.proj-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem; font-weight: 600;
+  margin-bottom: 0.5rem; color: var(--text);
+}
+.proj-tools {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.06em; margin-bottom: 0.75rem;
+}
+.proj-desc {
+  font-size: 13px; color: var(--text2);
+  line-height: 1.7; margin-bottom: 1rem;
+}
+.proj-kpis {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-bottom: 1rem;
+}
+.kpi-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.06em;
+  padding: 3px 8px; border-radius: 3px;
+  background: rgba(29,140,248,0.07);
+  border: 1px solid rgba(29,140,248,0.15);
+  color: var(--text2);
+}
+.proj-diff {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.06em;
+  color: var(--cyan);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem; line-height: 1.8;
+}
+.proj-diff span { display: block; }
+.proj-diff span::before { content: '✦ '; opacity: 0.6; }
+
+/* ── DIFERENCIAIS ── */
+.diff-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.diff-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.75rem;
+  transition: border-color 0.2s;
+}
+.diff-card:hover { border-color: rgba(0,229,195,0.3); }
+.diff-icon {
+  font-size: 1.6rem; margin-bottom: 1rem;
+  display: block;
+}
+.diff-title {
+  font-weight: 600; font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+.diff-desc {
+  font-size: 13px; color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ── CONTATO ── */
+.contact-wrapper {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: start;
+}
+.contact-left p {
+  color: var(--text2); line-height: 1.8;
+  margin-bottom: 1.5rem; font-size: 0.95rem;
+}
+.contact-cards { display: flex; flex-direction: column; gap: 1rem; }
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none; color: var(--text);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contact-card:hover { border-color: rgba(29,140,248,0.4); transform: translateX(4px); }
+.contact-card-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: rgba(29,140,248,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-card-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  display: block; margin-bottom: 2px;
+}
+.contact-card-val {
+  font-size: 13.5px; font-weight: 500;
+  color: var(--text);
+}
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-field label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.1em;
+  color: var(--text2); text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px; padding: 0.7rem 1rem;
+  outline: none; transition: border-color 0.2s;
+  resize: none;
+}
+.form-field input:focus,
+.form-field textarea:focus { border-color: rgba(29,140,248,0.5); }
+.form-field textarea { height: 110px; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 1.75rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.08em;
+}
+.footer-avail {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--cyan);
+  letter-spacing: 0.08em;
+}
+.avail-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.up { opacity: 1; transform: none; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(4,8,18,0.88);
+  backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: #0d1220;
+  border: 1px solid rgba(29,140,248,0.25);
+  border-radius: 18px;
+  width: 100%; max-width: 900px;
+  max-height: 90vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+.modal-overlay.active .modal-box { transform: none; }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 1.5rem 1.75rem 1rem;
+  border-bottom: 1px solid rgba(29,140,248,0.12);
+}
+.modal-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  color: var(--cyan); text-transform: uppercase; margin-bottom: 4px;
+}
+.modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.04em; color: var(--text);
+}
+.modal-sub {
+  font-size: 12px; color: var(--text2); margin-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.modal-close {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text2); border-radius: 8px;
+  width: 34px; height: 34px; cursor: pointer;
+  font-size: 14px; transition: all 0.2s; flex-shrink: 0;
+}
+.modal-close:hover { background: rgba(255,80,80,0.15); color: #ff6b6b; border-color: rgba(255,80,80,0.3); }
+.modal-tabs {
+  display: flex; gap: 4px; padding: 0.75rem 1.75rem;
+  border-bottom: 1px solid rgba(29,140,248,0.1);
+  overflow-x: auto;
+}
+.modal-tabs::-webkit-scrollbar { height: 0; }
+.m-tab {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid transparent; color: var(--text2);
+  transition: all 0.2s; white-space: nowrap; background: none;
+}
+.m-tab:hover { color: var(--text); border-color: var(--border); }
+.m-tab.active {
+  color: var(--cyan); background: rgba(0,229,195,0.08);
+  border-color: rgba(0,229,195,0.25);
+}
+.modal-canvas {
+  flex: 1; overflow-y: auto; padding: 1.5rem 1.75rem;
+  min-height: 360px;
+}
+.modal-canvas::-webkit-scrollbar { width: 3px; }
+.modal-canvas::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+.modal-footer-bar {
+  padding: 0.75rem 1.75rem;
+  border-top: 1px solid rgba(29,140,248,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.5rem;
+}
+.modal-disclaimer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: rgba(249,115,22,0.7);
+  letter-spacing: 0.05em;
+}
+.modal-nav { display: flex; align-items: center; gap: 10px; }
+.modal-nav button {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--text2); border-radius: 6px; padding: 4px 12px;
+  font-size: 12px; cursor: pointer; transition: all 0.2s;
+  font-family: 'Outfit', sans-serif;
+}
+.modal-nav button:hover { border-color: var(--blue); color: var(--text); }
+#m-tab-indicator {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+}
+
+/* ── DASHBOARD COMPONENTS ── */
+.db-grid { display: grid; gap: 1rem; }
+.db-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.kpi-box {
+  flex: 1; min-width: 110px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem;
+}
+.kpi-box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em;
+  color: var(--text2); text-transform: uppercase; margin-bottom: 6px;
+}
+.kpi-box-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem; color: var(--blue); line-height: 1;
+}
+.kpi-box-val.cyan { color: var(--cyan); }
+.kpi-box-val.orange { color: var(--orange); }
+.kpi-box-delta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; margin-top: 4px;
+}
+.kpi-box-delta.up { color: #22c55e; }
+.kpi-box-delta.down { color: #ef4444; }
+
+.chart-box {
+  flex: 1; min-width: 200px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 1rem;
+}
+.chart-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text2);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem;
+}
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 100px; }
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+.bar-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--text2);
+}
+.bar-body {
+  width: 100%; border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--blue), rgba(29,140,248,0.4));
+  transition: height 0.6s ease;
+}
+.bar-body.cyan-bar { background: linear-gradient(180deg, var(--cyan), rgba(0,229,195,0.3)); }
+.bar-body.orange-bar { background: linear-gradient(180deg, var(--orange), rgba(249,115,22,0.3)); }
+.bar-xlabel {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; color: var(--text2); text-align: center;
+}
+
+.line-chart { position: relative; height: 90px; overflow: hidden; }
+.line-chart svg { width: 100%; height: 100%; }
+
+.donut-wrap { display: flex; align-items: center; gap: 1rem; }
+.donut-wrap svg { flex-shrink: 0; }
+.donut-legend { display: flex; flex-direction: column; gap: 6px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text2); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.table-mock { width: 100%; border-collapse: collapse; font-size: 11px; }
+.table-mock th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text2); padding: 6px 10px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.table-mock td {
+  padding: 7px 10px; border-bottom: 1px solid rgba(29,140,248,0.07);
+  color: var(--text2);
+}
+.table-mock tr:hover td { background: rgba(29,140,248,0.04); }
+.status-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; padding: 2px 8px; border-radius: 3px;
+  letter-spacing: 0.06em;
+}
+.s-green { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+.s-yellow { background: rgba(234,179,8,0.1); color: #eab308; border: 1px solid rgba(234,179,8,0.2); }
+.s-red { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+.s-blue { background: rgba(29,140,248,0.1); color: var(--blue); border: 1px solid rgba(29,140,248,0.2); }
+
+.waterfall-bar { display: flex; align-items: flex-end; gap: 4px; height: 80px; }
+.wf-col { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.wf-bar {
+  width: 100%; border-radius: 2px;
+}
+.wf-bar.pos { background: #22c55e; }
+.wf-bar.neg { background: #ef4444; }
+.wf-bar.tot { background: var(--blue); }
+.wf-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--text2); text-align: center; }
+
+.gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.gauge-wrap svg { width: 120px; height: 70px; }
+.gauge-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--cyan); }
+.gauge-lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--text2); letter-spacing: 0.08em; }
+
+.area-chart { height: 80px; }
+.area-chart svg { width: 100%; height: 100%; }
+
+.progress-list { display: flex; flex-direction: column; gap: 10px; }
+.prog-item-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+.prog-bar-track { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+.prog-bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+
+@media (max-width: 600px) {
+  .modal-box { border-radius: 12px; }
+  .db-row { flex-direction: column; }
+  .modal-canvas { padding: 1rem; }
+}
+
+
+@media (max-width: 768px) {
+  nav { padding: 0.9rem 1.25rem; }
+  .nav-links { gap: 1.2rem; }
+  .hero { padding: 6rem 1.25rem 3rem; }
+  section { padding: 4rem 1.25rem; }
+  .stats-strip { grid-template-columns: 1fr 1fr; }
+  .skills-layout { grid-template-columns: 1fr; }
+  .contact-wrapper { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  h1 { font-size: 3rem; }
+}
+
+/* ── ERP SANKHYA ── */
+.sankhya-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.sankhya-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 1.75rem;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.2s;
+  position: relative; overflow: hidden;
+}
+.sankhya-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  opacity: 0; transition: opacity 0.3s;
+}
+.sankhya-card:hover { border-color: rgba(29,140,248,0.4); transform: translateY(-4px); }
+.sankhya-card:hover::before { opacity: 1; }
+.sankhya-card-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: rgba(29,140,248,0.1);
+  border: 1px solid rgba(29,140,248,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 1rem;
+}
+.sankhya-card-title {
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--text); margin-bottom: 0.5rem; line-height: 1.35;
+}
+.sankhya-card-desc {
+  font-size: 13px; color: var(--text2);
+  line-height: 1.7; margin-bottom: 1rem;
+}
+.sankhya-tags {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 0.85rem;
+}
+.sankhya-tag {
+  background: rgba(0,229,195,0.07);
+  border: 1px solid rgba(0,229,195,0.18);
+  border-radius: 3px; padding: 2px 8px;
+  font-size: 10px; color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+}
+.sankhya-result {
+  padding: 8px 12px;
+  background: rgba(29,140,248,0.06);
+  border-left: 2px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+  font-size: 11px; color: var(--blue);
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+}
+.sankhya-tech-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem;
+}
+.sankhya-tech-pill {
+  background: rgba(29,140,248,0.07);
+  border: 1px solid rgba(29,140,248,0.18);
+  border-radius: 20px; padding: 4px 14px;
+  font-size: 11px; color: var(--blue);
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+}
+
+/* ── MODAIS SANKHYA ── */
+.sankhya-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(7,11,20,0.93);
+  z-index: 9999;
+  align-items: center; justify-content: center;
+  padding: 24px; backdrop-filter: blur(6px);
+}
+.sankhya-overlay.open { display: flex; }
+.sankhya-modal {
+  background: var(--bg2);
+  border: 1px solid rgba(29,140,248,0.2);
+  border-radius: 16px;
+  width: 100%; max-width: 700px;
+  max-height: 88vh; overflow-y: auto;
+  padding: 2rem; position: relative;
+}
+.sankhya-modal::-webkit-scrollbar { width: 3px; }
+.sankhya-modal::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 2px; }
+.sankhya-modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); border-radius: 8px;
+  width: 32px; height: 32px; cursor: pointer;
+  font-size: 15px; display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.sankhya-modal-close:hover { color: var(--text); border-color: var(--blue); }
+.sankhya-modal-label {
+  color: var(--cyan); font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.sankhya-modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--text); margin-bottom: 1.25rem;
+}
+.sankhya-modal-tabs {
+  display: flex; gap: 6px; margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+.sankhya-tab-btn {
+  padding: 6px 16px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text2);
+  font-size: 12px; cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+.sankhya-tab-btn:hover { border-color: var(--blue); color: var(--blue); }
+.sankhya-tab-btn.active {
+  background: rgba(29,140,248,0.1);
+  border-color: var(--blue); color: var(--blue);
+}
+.sankhya-tab-panel { display: none; }
+.sankhya-tab-panel.active { display: block; }
+.sankhya-metrics {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 10px; margin-bottom: 1.25rem;
+}
+.sankhya-metric {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; text-align: center;
+}
+.sankhya-metric-val {
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--blue); font-family: 'JetBrains Mono', monospace; display: block;
+}
+.sankhya-metric-lbl {
+  font-size: 10px; color: var(--text2); margin-top: 4px; display: block;
+}
+.sankhya-info-row {
+  display: flex; gap: 10px; margin: 8px 0;
+  font-size: 13px; color: var(--text2); line-height: 1.5;
+}
+.sankhya-info-row strong {
+  color: var(--text); min-width: 110px;
+  flex-shrink: 0; font-weight: 500;
+}
+.sankhya-sql-block {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; color: #8ab4f8;
+  line-height: 1.8; overflow-x: auto; margin: 12px 0;
+}
+.sql-kw  { color: #c792ea; }
+.sql-fn  { color: #82aaff; }
+.sql-str { color: #c3e88d; }
+.sql-com { color: #4a6377; font-style: italic; }
+.sankhya-flow-step {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; color: var(--text2);
+  margin: 6px 0; display: flex; align-items: center; gap: 12px;
+}
+.sankhya-flow-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(29,140,248,0.1); border: 1px solid rgba(29,140,248,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--blue);
+  font-family: 'JetBrains Mono', monospace; flex-shrink: 0;
+}
+.sankhya-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12px; margin: 12px 0;
+}
+.sankhya-table th {
+  background: var(--bg3); color: var(--text2);
+  padding: 8px 12px; text-align: left;
+  font-weight: 500; border-bottom: 1px solid var(--border);
+}
+.sankhya-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid rgba(29,140,248,0.07);
+  color: var(--text2);
+}
+.sankhya-rank-badge {
+  background: rgba(0,229,195,0.08);
+  border: 1px solid rgba(0,229,195,0.2);
+  border-radius: 3px; padding: 2px 7px;
+  font-size: 10px; color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace;
+}
+.sankhya-modal-nav {
+  display: flex; justify-content: space-between;
+  margin-top: 1.5rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.sankhya-nav-btn {
+  padding: 7px 18px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--text2);
+  font-size: 12px; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: all 0.2s;
+}
+.sankhya-nav-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.sankhya-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* ── CURSOS UDEMY ── */
+.cursos-udemy { margin-top: 2.5rem; }
+.cursos-udemy-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.18em;
+  color: var(--cyan); text-transform: uppercase; margin-bottom: 1rem;
+}
+.cursos-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.curso-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.curso-item:hover { border-color: rgba(29,140,248,0.35); }
+.curso-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(29,140,248,0.08);
+  border: 1px solid rgba(29,140,248,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.curso-nome {
+  font-size: 12.5px; font-weight: 500;
+  color: var(--text); line-height: 1.4; margin-bottom: 3px;
+}
+.curso-plataforma {
+  font-size: 10px; color: var(--text2);
+  font-family: 'JetBrains Mono', monospace; margin-bottom: 5px;
+}
+.curso-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(0,229,195,0.07);
+  border: 1px solid rgba(0,229,195,0.18);
+  border-radius: 3px; padding: 2px 7px;
+  font-size: 9px; color: var(--cyan);
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Douglas<span>.</span>Kin</div>
+  <div class="nav-links">
+    <a href="#experiencia">experiência</a>
+    <a href="#habilidades">skills</a>
+    <a href="#projetos">projetos</a>
+    <a href="#erp-sankhya">sankhya</a>
+    <a href="#formacao">formação</a>
+    <a href="#diferenciais">diferenciais</a>
+    <a href="#contato">contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="data-dots" aria-hidden="true">
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+    <div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div><div class="data-dot"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-tag">Analista de Dados · Logística & Comex · Cariacica, ES</div>
+    <h1>
+      <span class="blue">Douglas</span><br>
+      <span class="cyan">Kin</span> Chagas
+    </h1>
+    <p class="hero-title-line">
+      Power BI<span class="hero-pipe">|</span>SQL Oracle<span class="hero-pipe">|</span>ERP Sankhya<span class="hero-pipe">|</span>Comércio Exterior<span class="hero-pipe">|</span>Florestal
+    </p>
+    <p class="hero-desc">
+      Analista de Dados especializado em <strong style="color:var(--text)">logística, comércio exterior e operações florestais</strong> — com 4 anos na BWP Trading entregando dashboards, automações e painéis SQL em produção. Power BI avançado, SQL Oracle (CTEs, Window Functions), ERP Sankhya e VBA aplicados a fretes, exportações e KPIs operacionais reais.
+    </p>
+    <div class="hero-btns">
+      <a href="#projetos" class="btn-primary">Ver Projetos →</a>
+      <a href="#" class="btn-outline">Baixar Currículo</a>
+      <a href="https://www.linkedin.com/in/douglas-kin-c-641a96251" target="_blank" class="btn-cyan">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat">
+    <span class="stat-n" data-count="5">0</span>
+    <span class="stat-l">Dashboards Power BI</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n" data-count="7">0</span>
+    <span class="stat-l">Painéis ERP Sankhya</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n" data-count="4">0</span>
+    <span class="stat-l">Anos em Comex & Florestal</span>
+  </div>
+  <div class="stat">
+    <span class="stat-n" data-count="85">0</span>
+    <span class="stat-l">% redução tempo conferência</span>
+  </div>
+</div>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <p class="sec-tag">// 02 — Trajetória profissional</p>
+  <h2>Experiência</h2>
+  <p class="sec-sub">4 anos na BWP Trading — do estágio à liderança técnica de dados, com projetos em produção em comércio exterior e operações florestais.</p>
+
+  <div class="exp-timeline reveal">
+
+    <!-- Analista -->
+    <div class="exp-item">
+      <div class="exp-dot current"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Analista de Dados</div>
+          <div class="exp-company">BWP Trading — Comércio Atacadista &amp; Serviços</div>
+        </div>
+        <span class="exp-period current-badge">06/2025 – Atual</span>
+      </div>
+      <ul class="exp-list">
+        <li>Criação de relatórios e painéis analíticos no ERP Sankhya com SQL avançado (CTEs, Window Functions, subqueries)</li>
+        <li>Desenvolvimento de dashboards Power BI para operações florestal, exportação, financeiro e contábil</li>
+        <li>Construção de sistema de programação de exportação com cálculo automático de ETD, DDL draft, DDL carga, gate-in e retirada de vazios</li>
+        <li>Simulador de cotação de frete marítimo com conversão automática USD↔BRL e ranking por custo total</li>
+        <li>Automação de conferência de NF-e reduzindo 85% do tempo — de 45–60 min para menos de 5 min por processo</li>
+      </ul>
+      <div class="exp-results">
+        <span class="result-badge">↓ 85% tempo de conferência NF-e</span>
+        <span class="result-badge">↑ Visibilidade em 4 áreas</span>
+        <span class="result-badge">✓ ERP + BI integrados</span>
+      </div>
+    </div>
+
+    <!-- Auxiliar -->
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Auxiliar de Dados</div>
+          <div class="exp-company">BWP Trading — Comércio Atacadista &amp; Serviços</div>
+        </div>
+        <span class="exp-period">01/2025 – 05/2025</span>
+      </div>
+      <ul class="exp-list">
+        <li>Gestão de controles e análise de operações florestal, exportação, financeiro e contábil</li>
+        <li>Desenvolvimento de planilhas avançadas em Excel/VBA para substituição de processos manuais</li>
+        <li>Estruturação de bases de dados para alimentação de dashboards Power BI</li>
+        <li>Consolidação e tratamento de dados de múltiplas fontes (CTE, balança, ERP, OFX bancário)</li>
+      </ul>
+    </div>
+
+    <!-- Estágio -->
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Estagiário em Dados</div>
+          <div class="exp-company">BWP Trading — Comércio Atacadista &amp; Serviços</div>
+        </div>
+        <span class="exp-period">06/2022 – 12/2024</span>
+      </div>
+      <ul class="exp-list">
+        <li>Atuação em todos os setores administrativos com foco em gestão de dados</li>
+        <li>Coleta, organização e estruturação de dados operacionais em Excel</li>
+        <li>Criação dos primeiros controles automatizados de logística e exportação</li>
+        <li>Apoio às áreas de comércio exterior, financeiro e florestal</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <p class="sec-tag">// 03 — Stack técnica</p>
+  <h2>Habilidades</h2>
+  <p class="sec-sub">Nível real baseado em projetos entregues — Power BI, ERP Sankhya, Excel e SQL comprovados em produção.</p>
+
+  <div class="skills-layout reveal">
+    <div class="skills-col">
+
+      <div class="skill-group">
+        <div class="skill-group-title">BI &amp; Visualização</div>
+        <div class="skill-row">
+          <span class="skill-name">Power BI</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">DAX</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Modelagem de dados</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Power Query / ETL</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Excel &amp; VBA</div>
+        <div class="skill-row">
+          <span class="skill-name">Excel Avançado</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">VBA / Automação</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Modelagem em planilha</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="skills-col">
+
+      <div class="skill-group">
+        <div class="skill-group-title">SQL &amp; ERP</div>
+        <div class="skill-row">
+          <span class="skill-name">SQL (Oracle/ERP)</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">CTEs &amp; Window Func.</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">ERP Sankhya</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Especialista</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Estruturação de bases</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Automação &amp; Outros</div>
+        <div class="skill-row">
+          <span class="skill-name">Automação de processos</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Avançado</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Python</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Iniciante</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Integração de APIs / IA</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star"></div><div class="star"></div>
+          </div>
+          <span class="skill-label">Intermediário</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Comex &amp; Logística</span>
+          <div class="skill-stars">
+            <div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on"></div><div class="star on cyan-star"></div>
+          </div>
+          <span class="skill-label">Especialista</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <p class="sec-tag">// 04 — Trabalhos em destaque</p>
+  <h2>Projetos</h2>
+  <p class="sec-sub">5 dashboards reais desenvolvidos em Power BI — extraídos diretamente dos arquivos .pbix.</p>
+
+  <div class="projects-grid reveal">
+
+    <!-- PROJETO 1: Operação Navegantes -->
+    <div class="proj-card" onclick="openModal('nav')" style="cursor:pointer">
+      <div class="proj-top">
+        <span class="proj-tag t-bi">Power BI · Comex</span>
+        <span class="proj-num">01</span>
+      </div>
+      <div class="proj-title">Operação Navegantes — Controle Logístico</div>
+      <div class="proj-tools">Power BI · DAX · Gantt Chart · Timeline Pro</div>
+      <div class="proj-desc">
+        Dashboard completo de controle operacional de exportação com 6 páginas: histórico logístico, line-up de navios, controle de processos e análise de contratos. Monitora containers (SED 14+/20+/30+), ETD, ETA, armadores, portos de origem e destino, e médias de dias de operação.
+      </div>
+      <div class="proj-kpis">
+        <span class="kpi-pill">CNTR Enviados</span>
+        <span class="kpi-pill">Média Dias de Op.</span>
+        <span class="kpi-pill">ETD / ETA</span>
+        <span class="kpi-pill">Status Processo</span>
+        <span class="kpi-pill">M³ Vendido</span>
+        <span class="kpi-pill">Free Time</span>
+      </div>
+      <div class="proj-diff">
+        <span>6 páginas: histórico, line-up, processos, contratos</span>
+        <span>Rastreabilidade por armador, navio e porto</span>
+        <span>Visuals customizados: Gantt + Timeline Pro</span>
+      </div>
+    </div>
+
+    <!-- PROJETO 2: Financeiro CNTR -->
+    <div class="proj-card" onclick="openModal('fin')" style="cursor:pointer">
+      <div class="proj-top">
+        <span class="proj-tag t-vba">Power BI · Financeiro</span>
+        <span class="proj-num">02</span>
+      </div>
+      <div class="proj-title">Financeiro CNTR — Controle de Pagamentos</div>
+      <div class="proj-tools">Power BI · DAX · Gantt · Timeline</div>
+      <div class="proj-desc">
+        Dashboard financeiro com 2 painéis principais: controle de pagamentos (PAYMENT) com status por documento e operação, e gestão de contratos (CONTRACTS) com análise de M³ vendido e carregado. Controla valores confirmados, não confirmados, embarcados e a receber por PO.
+      </div>
+      <div class="proj-kpis">
+        <span class="kpi-pill">Amount Received</span>
+        <span class="kpi-pill">Confirmed Amount</span>
+        <span class="kpi-pill">Unshipped Value</span>
+        <span class="kpi-pill">M³ Sold/Load</span>
+        <span class="kpi-pill">Avg. Price Unit</span>
+        <span class="kpi-pill">Status Doc/Op</span>
+      </div>
+      <div class="proj-diff">
+        <span>Controle financeiro por PO e status documental</span>
+        <span>Visão consolidada de M³ vendido x carregado</span>
+        <span>Gestão de contratos por cliente e especificação</span>
+      </div>
+    </div>
+
+    <!-- PROJETO 3: Gestão de Custos -->
+    <div class="proj-card" onclick="openModal('cus')" style="cursor:pointer">
+      <div class="proj-top">
+        <span class="proj-tag t-pq">Power BI · Custos</span>
+        <span class="proj-num">03</span>
+      </div>
+      <div class="proj-title">Gestão de Custos — Manutenção e Combustível</div>
+      <div class="proj-tools">Power BI · DAX · Waterfall · Combo Charts</div>
+      <div class="proj-desc">
+        Dashboard de 24 páginas para controle total de custos operacionais florestais. Cobre gastos com insumos, serviços, combustível (diesel e gasolina), baixas por equipamento, projeção de budget, histórico de saldos e custo x performance produtiva. Inclui análise por centro de resultado.
+      </div>
+      <div class="proj-kpis">
+        <span class="kpi-pill">Budget x Realizado</span>
+        <span class="kpi-pill">Litros Diesel/Gasolina</span>
+        <span class="kpi-pill">Custo x Produção</span>
+        <span class="kpi-pill">Litro/M³</span>
+        <span class="kpi-pill">Custo com MEI</span>
+        <span class="kpi-pill">Budget Projetado</span>
+      </div>
+      <div class="proj-diff">
+        <span>24 páginas — análise mais completa do portfólio</span>
+        <span>Waterfall de fluxo de saldos histórico</span>
+        <span>Correlação entre custo de combustível e produção</span>
+      </div>
+    </div>
+
+    <!-- PROJETO 4: Produção Florestal -->
+    <div class="proj-card" onclick="openModal('flo')" style="cursor:pointer">
+      <div class="proj-top">
+        <span class="proj-tag t-exc">Power BI · Produção</span>
+        <span class="proj-num">04</span>
+      </div>
+      <div class="proj-title">Produção Florestal MA — KPIs Operacionais</div>
+      <div class="proj-tools">Power BI · DAX · Rose Donut · Pareto · Área</div>
+      <div class="proj-desc">
+        Dashboard de 17 páginas para acompanhamento da produção florestal (corte, baldeio e transporte). Monitora KPIs de DM%, EO% e IU% por equipamento e operador, projeções de cenários, análise de paradas, histórico de precipitação/temperatura e relatório de manutenção.
+      </div>
+      <div class="proj-kpis">
+        <span class="kpi-pill">DM% / EO% / IU%</span>
+        <span class="kpi-pill">M³ Cortado/Baldeado</span>
+        <span class="kpi-pill">M³/HR por Equip.</span>
+        <span class="kpi-pill">Horas Paradas</span>
+        <span class="kpi-pill">Projeção Cenários</span>
+        <span class="kpi-pill">Estoque em Pé</span>
+      </div>
+      <div class="proj-diff">
+        <span>17 páginas com análise por operador, talhão e projeto</span>
+        <span>Projeção automática com múltiplos cenários</span>
+        <span>Visuals exclusivos: Rose Donut + Pareto de paradas</span>
+      </div>
+    </div>
+
+    <!-- PROJETO 5: Transporte Florestal — Cliente Industrial -->
+    <div class="proj-card" onclick="openModal('tra')" style="cursor:pointer">
+      <div class="proj-top">
+        <span class="proj-tag t-ia">Power BI · Logística</span>
+        <span class="proj-num">05</span>
+      </div>
+      <div class="proj-title">Transporte Florestal — Cliente Industrial — Performance de Frota</div>
+      <div class="proj-tools">Power BI · DAX · Scatter · Funnel · Combo</div>
+      <div class="proj-desc">
+        Dashboard de 14 páginas para controle do transporte florestal (Transportadora × Cliente Industrial). Monitora M³ entregue, número de viagens, fator médio de carregamento, eficiência de abastecimento por placa, recebimentos financeiros, sazonalidade climática e acumulados mensais.
+      </div>
+      <div class="proj-kpis">
+        <span class="kpi-pill">M³ Entregue/Meta</span>
+        <span class="kpi-pill">Nº Viagens/Dia</span>
+        <span class="kpi-pill">Fator Médio</span>
+        <span class="kpi-pill">Valor Faturado</span>
+        <span class="kpi-pill">Abast. por Placa</span>
+        <span class="kpi-pill">Valor a Receber</span>
+      </div>
+      <div class="proj-diff">
+        <span>14 páginas: operação, eficiência e financeiro</span>
+        <span>Scatter chart de correlação produção x clima</span>
+        <span>Controle financeiro com previsão de recebimentos</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ERP SANKHYA -->
+<section id="erp-sankhya">
+  <p class="sec-tag">// 05 — ERP Sankhya · Oracle SQL</p>
+  <h2>Painéis <span style="color:var(--blue)">Sankhya</span></h2>
+  <p class="sec-sub">6 painéis construídos com SQL avançado diretamente no ERP — CTEs, Window Functions, CROSS JOIN e conversão de moeda em tempo real.</p>
+
+  <div class="sankhya-tech-pills reveal">
+    <span class="sankhya-tech-pill">Oracle SQL</span>
+    <span class="sankhya-tech-pill">CTEs</span>
+    <span class="sankhya-tech-pill">Window Functions</span>
+    <span class="sankhya-tech-pill">CROSS JOIN</span>
+    <span class="sankhya-tech-pill">LISTAGG</span>
+    <span class="sankhya-tech-pill">HTML5 Component</span>
+    <span class="sankhya-tech-pill">USD ↔ BRL (PTAX)</span>
+  </div>
+
+  <div class="sankhya-grid reveal">
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('frete')">
+      <div class="sankhya-card-icon">⚓</div>
+      <div class="sankhya-card-title">Simulador de Cotação de Frete Marítimo</div>
+      <div class="sankhya-card-desc">Combina armador × porto × despachante × fumigação × frete rodoviário com conversão USD↔BRL via PTAX e ranking por custo total.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">7 CTEs</span>
+        <span class="sankhya-tag">CROSS JOIN</span>
+        <span class="sankhya-tag">RANK()</span>
+        <span class="sankhya-tag">USD↔BRL</span>
+      </div>
+      <div class="sankhya-result">🏆 Ranking automático por menor custo total</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('programacao')">
+      <div class="sankhya-card-icon">📅</div>
+      <div class="sankhya-card-title">Programação de Processo de Exportação</div>
+      <div class="sankhya-card-desc">Gera automaticamente ETD, DDL Draft, DDL Carga, Gate-in e Retirada de Vazios com drill-down e HTML5 component integrado.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">Drill-down</span>
+        <span class="sankhya-tag">HTML5 Component</span>
+        <span class="sankhya-tag">Campos custom</span>
+      </div>
+      <div class="sankhya-result">📋 Cronograma documental automático</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('embarque')">
+      <div class="sankhya-card-icon">🚢</div>
+      <div class="sankhya-card-title">Controle de Embarque por Projeto</div>
+      <div class="sankhya-card-desc">8 CTEs com LISTAGG para agrupamento de containers por booking, variação cambial por nota fiscal e controle completo de projetos.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">8 CTEs</span>
+        <span class="sankhya-tag">LISTAGG</span>
+        <span class="sankhya-tag">Câmbio por NF</span>
+      </div>
+      <div class="sankhya-result">📦 Containers agrupados por projeto/navio</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('transfer')">
+      <div class="sankhya-card-icon">⚖️</div>
+      <div class="sankhya-card-title">Transfer Price</div>
+      <div class="sankhya-card-desc">Cruza NF-e de exportação × custo de matéria-prima × margem 15% com Window Function SUM OVER PARTITION BY e flag de conformidade fiscal.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">SUM OVER</span>
+        <span class="sankhya-tag">PARTITION BY</span>
+        <span class="sankhya-tag">Conformidade fiscal</span>
+      </div>
+      <div class="sankhya-result">🚦 Flag automática: CONFORME / ATENÇÃO / N/C</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('naturezas')">
+      <div class="sankhya-card-icon">📊</div>
+      <div class="sankhya-card-title">Análise de Naturezas Fiscais</div>
+      <div class="sankhya-card-desc">Refresh-details dinâmico com on-click-launcher que abre a NF-e correspondente diretamente no módulo fiscal do Sankhya.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">refresh-details</span>
+        <span class="sankhya-tag">on-click-launcher</span>
+        <span class="sankhya-tag">NF-e integrado</span>
+      </div>
+      <div class="sankhya-result">🔗 Abertura de NF-e com um clique</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('faturamento')">
+      <div class="sankhya-card-icon">💰</div>
+      <div class="sankhya-card-title">Consolidado de Receita & Declaração de Faturamento</div>
+      <div class="sankhya-card-desc">Análise do faturamento do grupo (matriz + filiais) segmentada por natureza de receita: vendas, serviços, aluguéis e receitas não operacionais — com YoY, KPIs e declaração formal gerada automaticamente no ERP.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">Grupo consolidado</span>
+        <span class="sankhya-tag">Natureza de receita</span>
+        <span class="sankhya-tag">YoY</span>
+        <span class="sankhya-tag">Declaração automática</span>
+      </div>
+      <div class="sankhya-result">📊 Análise por natureza de receita · Grupo consolidado · Declaração formal automática</div>
+    </div>
+
+    <div class="sankhya-card" onclick="sankhyaOpenModal('acc')">
+      <div class="sankhya-card-icon">📉</div>
+      <div class="sankhya-card-title">Gestão de ACC/ACE — Variação Cambial Contábil</div>
+      <div class="sankhya-card-desc">Análise contábil de contratos de adiantamento de câmbio (ACC/ACE) com marcação a mercado mensal, saldo USD/BRL, PTAX efetiva por liquidação e variação cambial acumulada ao longo da vida do contrato.</div>
+      <div class="sankhya-tags">
+        <span class="sankhya-tag">12 CTEs</span>
+        <span class="sankhya-tag">CONNECT BY LEVEL</span>
+        <span class="sankhya-tag">LAG()</span>
+        <span class="sankhya-tag">SUM OVER</span>
+        <span class="sankhya-tag">Marcação a mercado</span>
+      </div>
+      <div class="sankhya-result">📊 Variação cambial mensal e acumulada · PTAX antes da liquidação</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MODAIS SANKHYA -->
+<div class="sankhya-overlay" id="sankhya-modal-frete">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('frete')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · Oracle SQL</p>
+    <h3 class="sankhya-modal-title">Simulador de Cotação de Frete Marítimo</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('frete','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('frete','sql',this)">Estrutura SQL</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('frete','preview',this)">Resultado simulado</button>
+    </div>
+    <div class="sankhya-tab-panel active" id="sankhya-frete-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">7</span><span class="sankhya-metric-lbl">CTEs encadeadas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">5</span><span class="sankhya-metric-lbl">Variáveis combinadas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">RANK()</span><span class="sankhya-metric-lbl">Ordenação automática</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Comparar todas as combinações de rota marítima e retornar a opção de menor custo total</div>
+      <div class="sankhya-info-row"><strong>Variáveis</strong>Armador, porto de embarque, despachante, fumigação, frete rodoviário interno</div>
+      <div class="sankhya-info-row"><strong>Conversão</strong>USD↔BRL via índice PTAX atualizado diariamente no ERP, sem intervenção manual</div>
+      <div class="sankhya-info-row"><strong>Técnica</strong>CROSS JOIN gera combinatória completa entre tabelas de custo; RANK() ordena por total</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-frete-sql">
+      <div class="sankhya-sql-block">
+<span class="sql-com">-- 7 CTEs encadeadas (Oracle SQL)</span>
+<span class="sql-kw">WITH</span> cambio <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> valor_ptax <span class="sql-kw">FROM</span> ad_cambio
+  <span class="sql-kw">WHERE</span>  data_ref = <span class="sql-fn">TRUNC</span>(<span class="sql-fn">SYSDATE</span>)
+),
+combinacoes <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span>
+    a.nome armador, p.nome porto, d.nome despachante,
+    (a.custo_usd * c.valor_ptax)
+    + p.taxa_brl + d.valor
+    + f.valor + r.valor custo_total
+  <span class="sql-kw">FROM</span>   armadores   a
+  <span class="sql-kw">CROSS JOIN</span> portos       p
+  <span class="sql-kw">CROSS JOIN</span> despachantes d
+  <span class="sql-kw">CROSS JOIN</span> fumigacao    f
+  <span class="sql-kw">CROSS JOIN</span> frete_rod    r
+  <span class="sql-kw">CROSS JOIN</span> cambio       c
+),
+ranking <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> *,
+    <span class="sql-fn">RANK</span>() <span class="sql-kw">OVER</span> (<span class="sql-kw">ORDER BY</span> custo_total <span class="sql-kw">ASC</span>) pos
+  <span class="sql-kw">FROM</span> combinacoes
+)
+<span class="sql-kw">SELECT</span> * <span class="sql-kw">FROM</span> ranking <span class="sql-kw">ORDER BY</span> pos</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-frete-preview">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">Resultado simulado — combinatória completa ordenada por custo total</p>
+      <table class="sankhya-table">
+        <thead><tr><th>Pos.</th><th>Armador</th><th>Porto</th><th>Despachante</th><th>Total (BRL)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sankhya-rank-badge">#1</span></td><td>ARMADOR A</td><td>Vitória/ES</td><td>DESP 02</td><td style="color:var(--cyan);font-family:'JetBrains Mono',monospace">R$ 48.320</td></tr>
+          <tr><td><span class="sankhya-rank-badge">#2</span></td><td>ARMADOR C</td><td>Santos/SP</td><td>DESP 01</td><td style="font-family:'JetBrains Mono',monospace">R$ 51.780</td></tr>
+          <tr><td><span class="sankhya-rank-badge">#3</span></td><td>ARMADOR B</td><td>Vitória/ES</td><td>DESP 03</td><td style="font-family:'JetBrains Mono',monospace">R$ 54.100</td></tr>
+          <tr><td><span class="sankhya-rank-badge">#4</span></td><td>ARMADOR A</td><td>Santos/SP</td><td>DESP 02</td><td style="font-family:'JetBrains Mono',monospace">R$ 56.450</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" disabled>← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('frete');sankhyaOpenModal('programacao')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sankhya-overlay" id="sankhya-modal-programacao">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('programacao')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · HTML5 Component</p>
+    <h3 class="sankhya-modal-title">Programação de Processo de Exportação</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('programacao','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('programacao','datas',this)">Geração de datas</button>
+    </div>
+    <div class="sankhya-tab-panel active" id="sankhya-programacao-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">5</span><span class="sankhya-metric-lbl">Datas geradas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">HTML5</span><span class="sankhya-metric-lbl">Component integrado</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">0</span><span class="sankhya-metric-lbl">Erros manuais</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Automatizar toda a programação documental do processo de exportação a partir da ETD</div>
+      <div class="sankhya-info-row"><strong>Campos custom</strong>ETD, DDL Draft B/L, DDL Carga, Gate-in e Retirada de Vazios — calculados automaticamente</div>
+      <div class="sankhya-info-row"><strong>Drill-down</strong>Clique no processo abre detalhe completo com todos os documentos e prazos</div>
+      <div class="sankhya-info-row"><strong>Integração</strong>HTML5 Component renderiza timeline visual diretamente no painel do ERP</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-programacao-datas">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:14px;">Lógica de geração automática de datas a partir da ETD</p>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">1</div><div><strong style="color:var(--blue)">ETD</strong> — Data de saída do navio (único input do operador)</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">2</div><div><strong style="color:var(--text)">DDL Draft B/L</strong> — ETD − 7 dias úteis (prazo de envio ao armador)</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">3</div><div><strong style="color:var(--text)">DDL Carga</strong> — ETD − 4 dias úteis (cutoff de carga no porto)</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">4</div><div><strong style="color:var(--text)">Gate-in</strong> — DDL Carga − 1 dia (entrega física no porto)</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">5</div><div><strong style="color:var(--cyan)">Retirada de Vazios</strong> — Gate-in − 2 dias (programação logística)</div></div>
+    </div>
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('programacao');sankhyaOpenModal('frete')">← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('programacao');sankhyaOpenModal('embarque')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sankhya-overlay" id="sankhya-modal-embarque">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('embarque')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · 8 CTEs + LISTAGG</p>
+    <h3 class="sankhya-modal-title">Controle de Embarque por Projeto</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('embarque','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('embarque','sql',this)">LISTAGG + Câmbio</button>
+    </div>
+    <div class="sankhya-tab-panel active" id="sankhya-embarque-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">8</span><span class="sankhya-metric-lbl">CTEs encadeadas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">LISTAGG</span><span class="sankhya-metric-lbl">Agrupamento CNTR</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">NF-e</span><span class="sankhya-metric-lbl">Câmbio por nota</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Controle completo de embarques agrupados por projeto, com todos os containers em uma linha</div>
+      <div class="sankhya-info-row"><strong>LISTAGG</strong>Agrupa múltiplos containers de um booking em uma única célula — sem duplicação de linhas</div>
+      <div class="sankhya-info-row"><strong>Câmbio</strong>Variação cambial por nota fiscal: cada NF-e usa a cotação PTAX do dia de emissão</div>
+      <div class="sankhya-info-row"><strong>Resultado</strong>Gestão completa: navio, bookings, containers, documentos e variação cambial</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-embarque-sql">
+      <div class="sankhya-sql-block">
+<span class="sql-com">-- LISTAGG: containers por booking</span>
+<span class="sql-fn">LISTAGG</span>(cntr.numero_container, <span class="sql-str">' | '</span>)
+  <span class="sql-kw">WITHIN GROUP</span> (
+    <span class="sql-kw">ORDER BY</span> cntr.numero_container
+  ) <span class="sql-kw">OVER</span> (
+    <span class="sql-kw">PARTITION BY</span> emb.cod_booking
+  ) AS containers,
+
+<span class="sql-com">-- Variação cambial por nota fiscal</span>
+<span class="sql-fn">ROUND</span>(
+  (nfe.valor_usd * ptax_hoje.valor_ptax)
+  - (nfe.valor_usd * ptax_emissao.valor_ptax), 2
+) AS variacao_cambial_brl</div>
+      <p style="font-size:12px;color:var(--text2);margin-top:12px;line-height:1.6;">Cada NF-e carrega a cotação PTAX da data de emissão. A diferença para a cotação atual representa ganho ou perda cambial — informação crítica para gestão financeira da exportação.</p>
+    </div>
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('embarque');sankhyaOpenModal('programacao')">← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('embarque');sankhyaOpenModal('transfer')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sankhya-overlay" id="sankhya-modal-transfer">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('transfer')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · Window Function</p>
+    <h3 class="sankhya-modal-title">Transfer Price</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('transfer','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('transfer','sql',this)">Window Function</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('transfer','resultado',this)">Resultado</button>
+    </div>
+    <div class="sankhya-tab-panel active" id="sankhya-transfer-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">15%</span><span class="sankhya-metric-lbl">Margem mínima</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">SUM OVER</span><span class="sankhya-metric-lbl">Window Function</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">🚦</span><span class="sankhya-metric-lbl">Flag automática</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Garantir conformidade fiscal nas exportações com partes relacionadas (Transfer Pricing)</div>
+      <div class="sankhya-info-row"><strong>Lógica</strong>Cruza valor FOB da NF-e × custo acumulado de matéria-prima — margem abaixo de 15% gera alerta</div>
+      <div class="sankhya-info-row"><strong>Window Func.</strong>SUM OVER PARTITION BY acumula custo por produto e mês, sem subquery adicional</div>
+      <div class="sankhya-info-row"><strong>Output</strong>CONFORME (≥15%) / ATENÇÃO (10–14%) / NÃO CONFORME (&lt;10%)</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-transfer-sql">
+      <div class="sankhya-sql-block">
+<span class="sql-com">-- Custo acumulado por produto/mês</span>
+<span class="sql-fn">SUM</span>(mp.custo_unitario * nfe.qtd_exportada)
+  <span class="sql-kw">OVER</span> (
+    <span class="sql-kw">PARTITION BY</span> mp.cod_produto,
+      <span class="sql-fn">TRUNC</span>(nfe.data_emissao, <span class="sql-str">'MM'</span>)
+  ) AS custo_acumulado_mes,
+
+<span class="sql-com">-- Flag de conformidade fiscal</span>
+<span class="sql-kw">CASE</span>
+  <span class="sql-kw">WHEN</span> (nfe.valor_fob - custo_acum)
+       / nfe.valor_fob >= 0.15
+  <span class="sql-kw">THEN</span> <span class="sql-str">'CONFORME'</span>
+  <span class="sql-kw">WHEN</span> (nfe.valor_fob - custo_acum)
+       / nfe.valor_fob >= 0.10
+  <span class="sql-kw">THEN</span> <span class="sql-str">'ATENÇÃO'</span>
+  <span class="sql-kw">ELSE</span> <span class="sql-str">'NÃO CONFORME'</span>
+<span class="sql-kw">END</span> AS status_transfer_price</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-transfer-resultado">
+      <table class="sankhya-table">
+        <thead><tr><th>Produto</th><th>FOB (USD)</th><th>Custo MP</th><th>Margem</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Madeira Serrada A</td><td style="font-family:'JetBrains Mono',monospace">$ 45.200</td><td style="font-family:'JetBrains Mono',monospace">R$ 168.400</td><td>18,3%</td><td style="color:var(--cyan)">✅ CONFORME</td></tr>
+          <tr><td>Madeira Serrada B</td><td style="font-family:'JetBrains Mono',monospace">$ 31.800</td><td style="font-family:'JetBrains Mono',monospace">R$ 128.900</td><td>12,1%</td><td style="color:#eab308">⚠️ ATENÇÃO</td></tr>
+          <tr><td>Compensado C</td><td style="font-family:'JetBrains Mono',monospace">$ 22.500</td><td style="font-family:'JetBrains Mono',monospace">R$ 102.300</td><td>7,4%</td><td style="color:#ef4444">❌ N/CONFORME</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('transfer');sankhyaOpenModal('embarque')">← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('transfer');sankhyaOpenModal('naturezas')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sankhya-overlay" id="sankhya-modal-naturezas">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('naturezas')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · On-click-launcher</p>
+    <h3 class="sankhya-modal-title">Análise de Naturezas Fiscais</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('naturezas','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('naturezas','fluxo',this)">Fluxo de navegação</button>
+    </div>
+    <div class="sankhya-tab-panel active" id="sankhya-naturezas-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">refresh</span><span class="sankhya-metric-lbl">Details dinâmico</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">🔗</span><span class="sankhya-metric-lbl">Abre NF-e direto</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">0</span><span class="sankhya-metric-lbl">Cliques extras</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Analisar movimentações por natureza fiscal com acesso direto à NF-e em um clique</div>
+      <div class="sankhya-info-row"><strong>refresh-details</strong>Ao clicar em uma linha, painel inferior atualiza automaticamente com detalhes daquela natureza</div>
+      <div class="sankhya-info-row"><strong>on-click-launcher</strong>Botão de ação abre a NF-e correspondente diretamente no módulo fiscal do Sankhya</div>
+      <div class="sankhya-info-row"><strong>Filtros</strong>Período, CFOP, empresa, UF de destino — todos com refresh em cascata</div>
+    </div>
+    <div class="sankhya-tab-panel" id="sankhya-naturezas-fluxo">
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">1</div><div>Usuário seleciona período e filtros no painel principal</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">2</div><div>Grid carrega naturezas fiscais com total de NF-e e valor por CFOP</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">3</div><div><strong style="color:var(--blue)">refresh-details</strong> — painel inferior atualiza com as notas daquela natureza</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">4</div><div>Ícone 🔗 na linha → <strong style="color:var(--cyan)">on-click-launcher</strong> abre NF-e no módulo fiscal</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">5</div><div>Zero navegação manual — fluxo completo em contexto, no mesmo painel</div></div>
+    </div>
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('naturezas');sankhyaOpenModal('transfer')">← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('naturezas');sankhyaOpenModal('faturamento')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<div class="sankhya-overlay" id="sankhya-modal-faturamento">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('faturamento')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · HTML5 Component · JSP + Oracle SQL</p>
+    <h3 class="sankhya-modal-title">Consolidado de Receita & Declaração de Faturamento</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('faturamento','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('faturamento','sql',this)">Estrutura SQL</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('faturamento','doc',this)">Declaração automática</button>
+    </div>
+
+    <div class="sankhya-tab-panel active" id="sankhya-faturamento-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">5</span><span class="sankhya-metric-lbl">Naturezas de receita</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">Grupo</span><span class="sankhya-metric-lbl">Matriz + filiais</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">JSP</span><span class="sankhya-metric-lbl">HTML5 Component</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Análise do faturamento consolidado do grupo (matriz + filiais) por natureza de receita e período</div>
+      <div class="sankhya-info-row"><strong>Naturezas</strong>Vendas · Serviços · Aluguéis (máquinas, veículos, imóveis) · Receitas não operacionais — filtro dinâmico por range de CODNAT</div>
+      <div class="sankhya-info-row"><strong>Devoluções</strong>NF-e de devolução deduzidas automaticamente via TGFVAR — faturamento líquido real por mês</div>
+      <div class="sankhya-info-row"><strong>Consolidação</strong>Matriz + filiais agrupadas via LISTAGG — visão de grupo completa em um único painel</div>
+      <div class="sankhya-info-row"><strong>Período</strong>Parâmetros dinâmicos :P_EMPRESA e :P_PERIODO — análise flexível para qualquer intervalo de datas</div>
+    </div>
+
+    <div class="sankhya-tab-panel" id="sankhya-faturamento-sql">
+      <div class="sankhya-sql-block">
+<span class="sql-com">-- CTE 1: notas de venda brutas + impostos (ISS)</span>
+NOTAS_EMITIDAS <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> C.NUNOTA, C.DTNEG, C.CODNAT,
+    <span class="sql-fn">NVL</span>(C.VLRNOTA,0) + <span class="sql-fn">NVL</span>(C.VLRISS,0)
+    + <span class="sql-fn">NVL</span>(<span class="sql-fn">SUM</span>(I.VALOR),0) AS VLR_BRUTO
+  <span class="sql-kw">FROM</span> TGFCAB C
+  <span class="sql-kw">LEFT JOIN</span> TGFIMN I <span class="sql-kw">ON</span> I.NUNOTA = C.NUNOTA
+  <span class="sql-kw">WHERE</span> C.TIPMOV = <span class="sql-str">'V'</span>
+    <span class="sql-kw">AND</span> C.CODEMP <span class="sql-kw">IN</span> (:P_EMPRESA)
+    <span class="sql-kw">AND</span> C.DTNEG <span class="sql-kw">BETWEEN</span> :P_PERIODO.INI <span class="sql-kw">AND</span> :P_PERIODO.FIN
+    <span class="sql-kw">AND</span> (   (1 <span class="sql-kw">IN</span> (:P_NATUREZA) <span class="sql-kw">AND</span> C.CODNAT <span class="sql-kw">BETWEEN</span> 1010100 <span class="sql-kw">AND</span> 1010199)
+         <span class="sql-kw">OR</span> (2 <span class="sql-kw">IN</span> (:P_NATUREZA) <span class="sql-kw">AND</span> C.CODNAT <span class="sql-kw">BETWEEN</span> 1010300 <span class="sql-kw">AND</span> 1010399)
+         <span class="sql-kw">OR</span> (5 <span class="sql-kw">IN</span> (:P_NATUREZA) <span class="sql-kw">AND</span> C.CODNAT <span class="sql-kw">BETWEEN</span> 1020000 <span class="sql-kw">AND</span> 1029999) )
+),
+<span class="sql-com">-- CTE 2: devoluções vinculadas via TGFVAR</span>
+DEVOLUCOES_VINCULADAS <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> VAR.NUNOTAORIG, <span class="sql-fn">NVL</span>(DEV.VLRNOTA,0) + <span class="sql-fn">NVL</span>(<span class="sql-fn">SUM</span>(I.VALOR),0) AS VLR_DEVOLUCAO
+  <span class="sql-kw">FROM</span> TGFVAR VAR
+  <span class="sql-kw">INNER JOIN</span> TGFCAB DEV <span class="sql-kw">ON</span> DEV.NUNOTA = VAR.NUNOTA
+  <span class="sql-kw">WHERE</span> DEV.TIPMOV = <span class="sql-str">'D'</span>
+),
+<span class="sql-com">-- CTE 3: valor líquido = bruto − devoluções (mínimo zero)</span>
+NOTAS_VALIDAS <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> E.DTNEG,
+    <span class="sql-fn">GREATEST</span>(<span class="sql-fn">NVL</span>(E.VLR_BRUTO,0) - <span class="sql-fn">NVL</span>(D.VLR_DEVOLVIDO,0), 0) AS VLR_VALIDO
+  <span class="sql-kw">FROM</span> NOTAS_EMITIDAS E
+  <span class="sql-kw">LEFT JOIN</span> NOTAS_DEVOLVIDAS D <span class="sql-kw">ON</span> D.NUNOTA_ORIGEM = E.NUNOTA
+)
+<span class="sql-com">-- Resultado: faturamento mensal líquido</span>
+<span class="sql-kw">SELECT</span>
+  <span class="sql-fn">INITCAP</span>(<span class="sql-fn">TRIM</span>(<span class="sql-fn">TO_CHAR</span>(<span class="sql-fn">TRUNC</span>(DTNEG,<span class="sql-str">'MM'</span>),<span class="sql-str">'MONTH'</span>))) AS MES,
+  <span class="sql-fn">TO_CHAR</span>(<span class="sql-fn">TRUNC</span>(DTNEG,<span class="sql-str">'MM'</span>),<span class="sql-str">'YYYY'</span>) AS ANO,
+  <span class="sql-fn">SUM</span>(<span class="sql-fn">NVL</span>(VLR_VALIDO,0)) AS VALOR
+<span class="sql-kw">FROM</span> NOTAS_VALIDAS
+<span class="sql-kw">GROUP BY</span> <span class="sql-fn">TRUNC</span>(DTNEG,<span class="sql-str">'MM'</span>)
+<span class="sql-kw">ORDER BY</span> <span class="sql-fn">TRUNC</span>(DTNEG,<span class="sql-str">'MM'</span>)</div>
+      <p style="font-size:11px;color:var(--text2);margin-top:12px;line-height:1.6;">O valor de cada mês já desconta as devoluções vinculadas via <strong style="color:var(--blue)">TGFVAR</strong> com <strong style="color:var(--blue)">GREATEST(..., 0)</strong> — garantindo que nenhum mês apareça negativo na declaração.</p>
+    </div>
+
+    <div class="sankhya-tab-panel" id="sankhya-faturamento-doc">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">JSP</span><span class="sankhya-metric-lbl">Renderização server-side</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">LISTAGG</span><span class="sankhya-metric-lbl">Filiais automáticas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">A4</span><span class="sankhya-metric-lbl">Pronto para impressão</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Tecnologia</strong>JSP + JSTL + <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">&lt;snk:query&gt;</span> — HTML5 Component nativo do Sankhya</div>
+      <div class="sankhya-info-row"><strong>Logo</strong>Marca d'água da empresa em 7% de opacidade + logo no cabeçalho — carregados do servidor</div>
+      <div class="sankhya-info-row"><strong>Cabeçalho</strong>Razão social, CNPJ formatado e filiais consolidados automaticamente via SQL + LISTAGG</div>
+      <div class="sankhya-info-row"><strong>Data</strong>Gerada em Java no servidor: <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">SimpleDateFormat("dd 'de' MMMM 'de' yyyy")</span> — sempre atual</div>
+      <div class="sankhya-info-row"><strong>Total</strong>Acumulador JSTL <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">&lt;c:set var="totalGeral"&gt;</span> somado linha a linha, formatado em R$</div>
+      <div class="sankhya-info-row"><strong>Assinaturas</strong>Campos fixos com linhas de assinatura — Gerente Contábil Fiscal + Sócio Administrador</div>
+      <div class="sankhya-info-row"><strong>Print</strong>CSS <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">@media print + @page A4</span> — impressão direta sem ajuste manual</div>
+    </div>
+
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('faturamento');sankhyaOpenModal('naturezas')">← Anterior</button>
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('faturamento');sankhyaOpenModal('acc')">Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ACC -->
+<div class="sankhya-overlay" id="sankhya-modal-acc">
+  <div class="sankhya-modal">
+    <button class="sankhya-modal-close" onclick="sankhyaCloseModal('acc')">✕</button>
+    <p class="sankhya-modal-label">ERP Sankhya · 12 CTEs · Oracle SQL Avançado</p>
+    <h3 class="sankhya-modal-title">Gestão de ACC/ACE — Variação Cambial Contábil</h3>
+    <div class="sankhya-modal-tabs">
+      <button class="sankhya-tab-btn active" onclick="sankhyaSwitchTab('acc','visao',this)">Visão geral</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('acc','sql',this)">Estrutura SQL</button>
+      <button class="sankhya-tab-btn" onclick="sankhyaSwitchTab('acc','logica',this)">Lógica contábil</button>
+    </div>
+
+    <div class="sankhya-tab-panel active" id="sankhya-acc-visao">
+      <div class="sankhya-metrics">
+        <div class="sankhya-metric"><span class="sankhya-metric-val">12</span><span class="sankhya-metric-lbl">CTEs encadeadas</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">LAG()</span><span class="sankhya-metric-lbl">Variação mensal</span></div>
+        <div class="sankhya-metric"><span class="sankhya-metric-val">PTAX</span><span class="sankhya-metric-lbl">Marcação a mercado</span></div>
+      </div>
+      <div class="sankhya-info-row"><strong>Objetivo</strong>Acompanhamento contábil de contratos ACC/ACE — saldo em USD e BRL, variação cambial mensal e acumulada</div>
+      <div class="sankhya-info-row"><strong>Contratos</strong>Suporta ACC e ACE com filtro por situação (Liquidado / Elaborado / Em Andamento) e parâmetro de contrato específico</div>
+      <div class="sankhya-info-row"><strong>Série temporal</strong><span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">CONNECT BY LEVEL</span> gera uma linha por mês desde a criação do contrato até hoje — automaticamente</div>
+      <div class="sankhya-info-row"><strong>PTAX efetiva</strong>Quando há liquidação no mês, usa a PTAX do último dia útil <strong style="color:var(--text)">antes</strong> da liquidação — regra contábil de marcação a mercado</div>
+      <div class="sankhya-info-row"><strong>Variação</strong><span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">LAG()</span> calcula a diferença de saldo em real entre meses consecutivos · <span style="color:var(--cyan);font-family:'JetBrains Mono',monospace">SUM OVER</span> acumula ao longo da vida do contrato</div>
+      <div class="sankhya-info-row"><strong>Linha base</strong>Primeira linha = data de criação do contrato com saldo 100% e variação zero — referência de marcação</div>
+    </div>
+
+    <div class="sankhya-tab-panel" id="sankhya-acc-sql">
+      <div class="sankhya-sql-block">
+<span class="sql-com">-- CTE 3: geração recursiva de série mensal por contrato</span>
+MESES <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> C.CODACC,
+    <span class="sql-fn">ADD_MONTHS</span>(<span class="sql-fn">TRUNC</span>(C.DT_CONTRATO,<span class="sql-str">'MM'</span>), LEVEL - 1) AS MES_INI,
+    <span class="sql-fn">LAST_DAY</span>(<span class="sql-fn">ADD_MONTHS</span>(<span class="sql-fn">TRUNC</span>(C.DT_CONTRATO,<span class="sql-str">'MM'</span>), LEVEL - 1)) AS MES_FIM
+  <span class="sql-kw">FROM</span> CONTRATOS C
+  <span class="sql-kw">CONNECT BY</span> LEVEL <= <span class="sql-fn">MONTHS_BETWEEN</span>(
+    <span class="sql-fn">TRUNC</span>(<span class="sql-fn">SYSDATE</span>,<span class="sql-str">'MM'</span>), <span class="sql-fn">TRUNC</span>(C.DT_CONTRATO,<span class="sql-str">'MM'</span>)) + 1
+    <span class="sql-kw">AND PRIOR</span> C.CODACC = C.CODACC
+    <span class="sql-kw">AND PRIOR</span> <span class="sql-fn">SYS_GUID</span>() <span class="sql-kw">IS NOT NULL</span>
+),
+
+<span class="sql-com">-- CTE 5: PTAX do último dia útil ANTES de cada liquidação</span>
+PTAX_LIQ <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> L.CODACC, L.DT_LIQUIDACAO, L.VLR_LIQUIDADO_USD,
+    (<span class="sql-kw">SELECT</span> C2.COTACAO <span class="sql-kw">FROM</span> TSICOT C2
+     <span class="sql-kw">WHERE</span> C2.CODMOEDA = 4
+       <span class="sql-kw">AND</span> C2.DTMOV = (
+         <span class="sql-kw">SELECT MAX</span>(C3.DTMOV) <span class="sql-kw">FROM</span> TSICOT C3
+         <span class="sql-kw">WHERE</span> C3.CODMOEDA = 4
+           <span class="sql-kw">AND</span> C3.DTMOV <span class="sql-fn">&lt;</span> L.DT_LIQUIDACAO
+       )
+    ) <span class="sql-kw">AS</span> PTAX_LIQ
+  <span class="sql-kw">FROM</span> LIQUIDACOES L
+),
+
+<span class="sql-com">-- CTE 11: variação mensal (LAG) e acumulada (SUM OVER)</span>
+VARIACAO_FINAL <span class="sql-kw">AS</span> (
+  <span class="sql-kw">SELECT</span> TL.*,
+    <span class="sql-fn">LAG</span>(TL.SALDO_EM_REAL) <span class="sql-kw">OVER</span> (
+      <span class="sql-kw">PARTITION BY</span> TL.CODACC <span class="sql-kw">ORDER BY</span> TL.ORDEM_LINHA
+    ) <span class="sql-kw">AS</span> SALDO_REAL_ANTERIOR,
+    <span class="sql-fn">NVL</span>(<span class="sql-fn">LAG</span>(TL.SALDO_EM_REAL) <span class="sql-kw">OVER</span> (
+      <span class="sql-kw">PARTITION BY</span> TL.CODACC <span class="sql-kw">ORDER BY</span> TL.ORDEM_LINHA
+    ) - TL.SALDO_EM_REAL, 0)   <span class="sql-kw">AS</span> VAR_MES_CALC,
+    <span class="sql-fn">SUM</span>(<span class="sql-fn">NVL</span>(<span class="sql-fn">LAG</span>(TL.SALDO_EM_REAL) <span class="sql-kw">OVER</span> (
+      <span class="sql-kw">PARTITION BY</span> TL.CODACC <span class="sql-kw">ORDER BY</span> TL.ORDEM_LINHA
+    ) - TL.SALDO_EM_REAL, 0)) <span class="sql-kw">OVER</span> (
+      <span class="sql-kw">PARTITION BY</span> TL.CODACC <span class="sql-kw">ORDER BY</span> TL.ORDEM_LINHA
+      <span class="sql-kw">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>
+    ) <span class="sql-kw">AS</span> VARIACAO_CAMBIAL_ACUMULADA
+  <span class="sql-kw">FROM</span> TODAS_LINHAS TL
+)</div>
+    </div>
+
+    <div class="sankhya-tab-panel" id="sankhya-acc-logica">
+      <p style="font-size:12px;color:var(--text2);margin-bottom:16px;line-height:1.6;">A lógica contábil deste painel segue as regras de marcação a mercado de câmbio — não é só SQL avançado, é conhecimento financeiro aplicado.</p>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">1</div><div><strong style="color:var(--blue)">Linha base</strong> — contrato criado com saldo = 100% em USD × PTAX do contrato. Variação = 0. Referência para todo o cálculo futuro</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">2</div><div><strong style="color:var(--text)">Meses sem liquidação</strong> — saldo em BRL recalculado pela PTAX do último dia útil do mês. Se o dólar subiu, variação positiva (ganho para exportador)</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">3</div><div><strong style="color:var(--cyan)">Mês com liquidação</strong> — usa a PTAX do <strong>último dia útil ANTES da liquidação</strong>, não a PTAX do mês. Regra contábil: reflete o câmbio no momento em que o risco foi extinto</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">4</div><div><strong style="color:var(--text)">Variação mensal</strong> — <span style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">LAG(saldo_real_anterior) − saldo_real_atual</span>. Positivo = dólar subiu (bom para ACC). Negativo = dólar caiu</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">5</div><div><strong style="color:var(--text)">Variação acumulada</strong> — <span style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">SUM() OVER ROWS UNBOUNDED PRECEDING</span> soma todas as variações mensais desde a criação — mostra o ganho ou perda cambial total do contrato</div></div>
+      <div class="sankhya-flow-step"><div class="sankhya-flow-num">6</div><div><strong style="color:var(--blue)">Saldo zerado</strong> — geração de linhas encerrada automaticamente quando o saldo USD chega a zero após liquidação total</div></div>
+      <p style="font-size:11px;color:var(--text2);margin-top:14px;line-height:1.6;">A distinção entre PTAX do mês e PTAX antes da liquidação (CTE 5 vs CTE 4) é a regra que diferencia um relatório contábil correto de um aproximado. A maioria dos sistemas não faz essa distinção.</p>
+    </div>
+
+    <div class="sankhya-modal-nav">
+      <button class="sankhya-nav-btn" onclick="sankhyaCloseModal('acc');sankhyaOpenModal('faturamento')">← Anterior</button>
+      <button class="sankhya-nav-btn" disabled>Próximo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <p class="sec-tag">// 05 — Formação &amp; Cursos</p>
+  <h2>Educação</h2>
+  <p class="sec-sub">Base acadêmica sólida combinada com formação técnica aplicada.</p>
+
+  <div class="exp-timeline reveal">
+
+    <div class="exp-item">
+      <div class="exp-dot current"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Bacharelado em Administração</div>
+          <div class="exp-company">Faculdade Brasileira Cristã — FABRA</div>
+        </div>
+        <span class="exp-period current-badge">01/2020 – 12/2024</span>
+      </div>
+      <ul class="exp-list">
+        <li>Formação com foco em gestão de processos, análise de negócios e tomada de decisão baseada em dados</li>
+        <li>Desenvolvimento da visão estratégica que complementa a atuação técnica em análise de dados</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Técnico em Automação Industrial</div>
+          <div class="exp-company">Escola Técnica CEDTEC</div>
+        </div>
+        <span class="exp-period">Concluído</span>
+      </div>
+      <ul class="exp-list">
+        <li>Formação técnica em automação e sistemas de controle — base para o pensamento lógico aplicado em análise de dados e automação de processos</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Cursos Complementares</div>
+          <div class="exp-company">SENAI · CECAPI · Formação contínua</div>
+        </div>
+        <span class="exp-period">2013 – Presente</span>
+      </div>
+      <ul class="exp-list">
+        <li>NR-10 Segurança em Instalações Elétricas — SENAI (40h)</li>
+        <li>Instrumentação Industrial Básica — SENAI (60h)</li>
+        <li>Pacote Office avançado, Corel Draw, Internet — CECAPI</li>
+      </ul>
+    </div>
+
+    <!-- Cursos Udemy -->
+    <div class="cursos-udemy reveal">
+      <p class="cursos-udemy-label">// Cursos Concluídos · Udemy</p>
+      <div class="cursos-grid">
+
+        <div class="curso-item">
+          <div class="curso-icon">📊</div>
+          <div>
+            <div class="curso-nome">Super Academia Estatística — 9 cursos em 1</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <div class="curso-icon">🔬</div>
+          <div>
+            <div class="curso-nome">Formação Plena em Análise e Ciência de Dados [2026]</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <div class="curso-icon">🗄️</div>
+          <div>
+            <div class="curso-nome">Banco de Dados e SQL Completo — Básico ao Avançado</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <div class="curso-icon">📐</div>
+          <div>
+            <div class="curso-nome">Estatística Geral</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <div class="curso-icon">📈</div>
+          <div>
+            <div class="curso-nome">Power BI Completo — Do Básico ao Avançado</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+        <div class="curso-item">
+          <div class="curso-icon">🌐</div>
+          <div>
+            <div class="curso-nome">Aprenda HTML e CSS na Prática</div>
+            <div class="curso-plataforma">Udemy</div>
+            <span class="curso-badge">✓ Concluído</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <p class="sec-tag">// 06 — Por que Douglas?</p>
+  <h2>Diferenciais</h2>
+  <p class="sec-sub">O que me distingue de outros profissionais da área de dados.</p>
+
+  <div class="diff-grid reveal">
+    <div class="diff-card">
+      <span class="diff-icon">🏭</span>
+      <div class="diff-title">Dados operacionais reais</div>
+      <div class="diff-desc">Projetos entregues em produção — não exercícios ou portfólio fictício. Cada dashboard resolve um problema real de logística, comex ou florestal.</div>
+    </div>
+    <div class="diff-card">
+      <span class="diff-icon">🚢</span>
+      <div class="diff-title">Domínio de Comércio Exterior</div>
+      <div class="diff-desc">Entende booking, armador, DDL, Gate-in, fumigação, Transfer Price e PTAX — o analista que não precisa aprender o negócio do zero.</div>
+    </div>
+    <div class="diff-card">
+      <span class="diff-icon">🌲</span>
+      <div class="diff-title">Especialista em Florestal</div>
+      <div class="diff-desc">KPIs de DM%, EO% e IU%, Pareto de paradas, ciclos de colheita e controle de frota florestal — contexto que poucos analistas de dados possuem.</div>
+    </div>
+    <div class="diff-card">
+      <span class="diff-icon">⚡</span>
+      <div class="diff-title">Automação que elimina trabalho</div>
+      <div class="diff-desc">85% de redução no tempo de conferência de NF-e. Mentalidade clara: se é repetitivo, existe uma automação esperando para ser construída.</div>
+    </div>
+    <div class="diff-card">
+      <span class="diff-icon">🎯</span>
+      <div class="diff-title">SQL avançado em ERP real</div>
+      <div class="diff-desc">CTEs, Window Functions, CROSS JOIN e LISTAGG entregues diretamente no ERP Sankhya — não só em análises locais, mas em painéis usados por toda a empresa.</div>
+    </div>
+    <div class="diff-card">
+      <span class="diff-icon">🔁</span>
+      <div class="diff-title">Evolução contínua</div>
+      <div class="diff-desc">Autodidata em Power BI, SQL, VBA e ERP Sankhya. Hoje aprofundando Python, Estatística e Ciência de Dados para ampliar o escopo de atuação.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <p class="sec-tag">// 07 — Contato</p>
+  <h2>Vamos conversar?</h2>
+  <p class="sec-sub">Aberto a oportunidades em logística, comércio exterior, operações florestais e indústria.</p>
+
+  <div class="contact-wrapper reveal">
+    <div class="contact-left">
+      <p>Se você busca um profissional que já entende o seu negócio — <strong>fretes, exportações, KPIs florestais, ERP, Transfer Price</strong> — e ainda entrega Power BI, SQL Oracle e VBA avançados, ficarei feliz em conversar.</p>
+      <div class="contact-cards">
+        <a href="mailto:douglaskin_12@gmail.com" class="contact-card">
+          <div class="contact-card-icon">📧</div>
+          <div>
+            <span class="contact-card-label">Email</span>
+            <span class="contact-card-val">douglaskin_12@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/douglas-kin-c-641a96251" target="_blank" class="contact-card">
+          <div class="contact-card-icon">💼</div>
+          <div>
+            <span class="contact-card-label">LinkedIn</span>
+            <span class="contact-card-val">linkedin.com/in/douglas-kin-c-641a96251</span>
+          </div>
+        </a>
+        <div class="contact-card" style="cursor:default">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <span class="contact-card-label">Localização</span>
+            <span class="contact-card-val">Cariacica, Espírito Santo — BR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-field">
+        <label>Nome</label>
+        <input type="text" placeholder="Seu nome completo">
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-field">
+        <label>Mensagem</label>
+        <textarea placeholder="Conte sobre a oportunidade ou projeto..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:.85rem;">Enviar mensagem →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ MODAL PREVIEW ══════════════ -->
+<div id="proj-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-tag" id="m-tag"></div>
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-sub" id="m-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-tabs" id="m-tabs"></div>
+    <div class="modal-canvas" id="m-canvas"></div>
+    <div class="modal-footer-bar">
+      <span class="modal-disclaimer">⚠ Dados ilustrativos — estrutura fiel ao dashboard real</span>
+      <div class="modal-nav">
+        <button onclick="prevTab()">← Anterior</button>
+        <span id="m-tab-indicator"></span>
+        <button onclick="nextTab()">Próxima →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-text">© 2026 · Douglas Kin Chagas dos Santos · Analista de Dados · Logística & Comex · Cariacica, ES</span>
+  <div class="footer-avail">
+    <div class="avail-dot"></div>
+    Disponível para novas oportunidades
+  </div>
+</footer>
+
+<script>
+// REVEAL ON SCROLL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('up'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// COUNTER ANIMATION
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.count);
+    const suffix = el.parentElement.querySelector('.stat-l').textContent.includes('%') ? '%' : '+';
+    let cur = 0;
+    const step = Math.ceil(target / 40);
+    const t = setInterval(() => {
+      cur = Math.min(cur + step, target);
+      el.textContent = cur + suffix;
+      if (cur >= target) clearInterval(t);
+    }, 35);
+    cObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => cObs.observe(el));
+
+// SMOOTH NAV
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ══════════════════════════════════════════
+// MODAL SYSTEM
+// ══════════════════════════════════════════
+const PROJECTS = {
+  nav: {
+    tag: 'Power BI · Logística · Comex',
+    title: 'Operação Navegantes',
+    sub: '6 páginas · Controle de exportação · Gantt · Timeline Pro',
+    tabs: ['Line-up Navios','Histórico Logístico','Processos','Contratos','Armadores','KPI Geral'],
+    renders: [
+      // Tab 0 — Line-up Navios
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('CNTR Enviados','1.284','↑ 12% vs mês ant.','up')}
+            ${kpi('Navios no Porto','7','ETD dentro do prazo','up','cyan')}
+            ${kpi('Free Time Médio','14 dias','▼ 2 dias vs meta','down','orange')}
+            ${kpi('Armadores Ativos','5','MSC · CMA · COSCO','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Containers por Navio — Semana Atual</div>
+              ${barChart(
+                ['MSK ELBE','CMA TITAN','MSC ARIA','COSCO X','EVER BEST','OOCL HK','PIL STAR'],
+                [210,185,162,140,128,95,78], 'blue'
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Status dos Processos</div>
+              ${donut([
+                {label:'Embarcado',val:58,color:'#1d8cf8'},
+                {label:'Em trânsito',val:28,color:'#00e5c3'},
+                {label:'Aguardando',val:10,color:'#f97316'},
+                {label:'Pendente',val:4,color:'#ef4444'}
+              ])}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Tabela de Line-up — Próximas Partidas</div>
+            ${table(
+              ['Navio','Armador','Porto Destino','ETD','ETA','CNTR','Status'],
+              [
+                ['MSK ELBE','MAERSK','Roterdã','15/05','02/06','48',{t:'Confirmado',s:'s-green'}],
+                ['CMA TITAN','CMA CGM','Le Havre','18/05','05/06','36',{t:'Aguardando',s:'s-yellow'}],
+                ['MSC ARIA','MSC','Antuérpia','21/05','10/06','52',{t:'Confirmado',s:'s-green'}],
+                ['COSCO X','COSCO','Xangai','24/05','18/06','30',{t:'Booking',s:'s-blue'}],
+                ['EVER BEST','Evergreen','Felixstowe','27/05','14/06','24',{t:'Pendente',s:'s-red'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 1 — Histórico Logístico
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Total Embarcado','4.820 CNTR','Acumulado 2024','up')}
+            ${kpi('M³ Exportado','38.460 m³','↑ 9% vs 2023','up','cyan')}
+            ${kpi('Avg. Transit Time','22 dias','Meta: 20 dias','down','orange')}
+            ${kpi('On-Time Delivery','87%','↑ 3pp vs trim ant.','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">CNTR Embarcados por Mês — 2024</div>
+              ${barChart(
+                ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+                [320,285,410,390,450,420,380,510,470,390,430,365],'blue'
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Destinos mais frequentes</div>
+              ${donut([
+                {label:'Europa',val:52,color:'#1d8cf8'},
+                {label:'Ásia',val:28,color:'#00e5c3'},
+                {label:'EUA',val:12,color:'#f97316'},
+                {label:'Outros',val:8,color:'#8b5cf6'}
+              ])}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 2 — Processos
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Processos Abertos','142','Este mês','up')}
+            ${kpi('Concluídos','118','+84% finalizado','up','cyan')}
+            ${kpi('Em Atraso','8','↓ 3 vs semana ant.','up','orange')}
+            ${kpi('SLA Médio','3,2 dias','Meta: 3 dias','down')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Processos por Status</div>
+              ${progressList([
+                {label:'Concluído',val:83,color:'#22c55e'},
+                {label:'Em andamento',val:56,color:'#1d8cf8'},
+                {label:'Aguard. documentação',val:23,color:'#eab308'},
+                {label:'Em atraso',val:8,color:'#ef4444'},
+              ], 170)}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Processos Abertos por Semana</div>
+              ${barChart(['S1','S2','S3','S4','S5','S6','S7','S8'],[28,35,41,38,52,44,48,36],'cyan')}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Processos Recentes</div>
+            ${table(
+              ['Processo','Cliente','Porto','Abertura','Status'],
+              [
+                ['EXP-2024-0842','Cliente A','Itapoá','08/05',{t:'Em andamento',s:'s-blue'}],
+                ['EXP-2024-0841','Cliente B','Santos','07/05',{t:'Concluído',s:'s-green'}],
+                ['EXP-2024-0840','Cliente C','Paranaguá','06/05',{t:'Atraso',s:'s-red'}],
+                ['EXP-2024-0839','Cliente D','Itapoá','05/05',{t:'Concluído',s:'s-green'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 3 — Contratos
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Contratos Ativos','23','Vigência 2024','up')}
+            ${kpi('M³ Contratado','52.000 m³','Ano','up','cyan')}
+            ${kpi('M³ Realizado','38.460 m³','74% executado','up')}
+            ${kpi('Receita Contratada','R$ 4,2M','Estimado','up','orange')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">M³ Contratado x Realizado por Cliente</div>
+              ${barChart(['Cli A','Cli B','Cli C','Cli D','Cli E','Cli F'],[8200,6800,7100,5400,4800,6160],'blue')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Execução por Tipo</div>
+              ${donut([
+                {label:'Realizado',val:74,color:'#00e5c3'},
+                {label:'A embarcar',val:18,color:'#1d8cf8'},
+                {label:'Em negoc.',val:8,color:'#f97316'},
+              ])}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 4 — Armadores
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Armadores Ativos','5','Parcerias vigentes','up')}
+            ${kpi('Melhor Free Time','21 dias','MSC — Contrato','up','cyan')}
+            ${kpi('Pior Transit','28 dias','Rota Ásia','down','orange')}
+            ${kpi('Taxa de Atraso','6,2%','↓ 1,4pp vs trim','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box">
+              <div class="chart-label">CNTR por Armador — Acumulado 2024</div>
+              ${barChart(['MAERSK','MSC','CMA CGM','COSCO','Evergreen'],[1240,980,870,640,520],'cyan')}
+            </div>
+            <div class="chart-box">
+              <div class="chart-label">Free Time Médio por Armador (dias)</div>
+              ${barChart(['MAERSK','MSC','CMA CGM','COSCO','Evergreen'],[14,21,16,12,18],'orange')}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 5 — KPI Geral
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Score Geral','87/100','Desempenho operacional','up','cyan')}
+            ${kpi('Processos no Prazo','91,2%','↑ vs trimestre','up')}
+            ${kpi('Custo Médio CNTR','R$ 3.480','↓ 4% vs meta','up','orange')}
+            ${kpi('Docs sem pendência','94%','Conformidade','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Evolução Mensal dos KPIs — 2024</div>
+              ${areaLine()}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Resumo de Performance</div>
+              ${progressList([
+                {label:'On-Time Delivery',val:87,color:'#1d8cf8'},
+                {label:'Doc. Compliance',val:94,color:'#00e5c3'},
+                {label:'Free Time Usage',val:72,color:'#eab308'},
+                {label:'Booking Accuracy',val:96,color:'#22c55e'},
+              ], 100)}
+            </div>
+          </div>
+        </div>`,
+    ]
+  },
+
+  fin: {
+    tag: 'Power BI · Financeiro · Contratos',
+    title: 'Financeiro CNTR',
+    sub: '2 páginas · Controle de pagamentos e contratos · DAX',
+    tabs: ['Pagamentos (PAYMENT)','Contratos (CONTRACTS)'],
+    renders: [
+      // Tab 0 — Payment
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Amount Received','R$ 2,84M','Confirmado','up','cyan')}
+            ${kpi('Confirmed Amount','R$ 3,12M','Total confirmado','up')}
+            ${kpi('Unshipped Value','R$ 480K','A embarcar','down','orange')}
+            ${kpi('Pendente Receber','R$ 284K','Em aberto','down')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Recebimentos por Mês</div>
+              ${barChart(['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago'],[210,280,320,190,410,350,290,380],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Status Financeiro</div>
+              ${donut([
+                {label:'Recebido',val:62,color:'#00e5c3'},
+                {label:'Confirmado',val:22,color:'#1d8cf8'},
+                {label:'A receber',val:10,color:'#eab308'},
+                {label:'Pendente',val:6,color:'#ef4444'},
+              ])}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Controle por PO — Pagamentos Recentes</div>
+            ${table(
+              ['PO#','Cliente','Valor','Embarcado','Status Doc','Status Op'],
+              [
+                ['PO-2024-0184','Cliente A','R$ 182.400','Sim',{t:'OK',s:'s-green'},{t:'Pago',s:'s-green'}],
+                ['PO-2024-0185','Cliente B','R$ 94.800','Sim',{t:'Pendente',s:'s-yellow'},{t:'Em aberto',s:'s-yellow'}],
+                ['PO-2024-0186','Cliente C','R$ 241.200','Não',{t:'OK',s:'s-green'},{t:'A embarcar',s:'s-blue'}],
+                ['PO-2024-0187','Cliente D','R$ 68.600','Sim',{t:'Pendente',s:'s-red'},{t:'Em atraso',s:'s-red'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 1 — Contracts
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('M³ Sold','52.400 m³','Total contratado','up')}
+            ${kpi('M³ Load','38.460 m³','74% carregado','up','cyan')}
+            ${kpi('Avg. Price Unit','R$ 82/m³','Média ponderada','up','orange')}
+            ${kpi('Saldo a Carregar','13.940 m³','Restante','down')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">M³ Sold vs M³ Loaded — por Cliente</div>
+              ${barChartDouble(
+                ['Cli A','Cli B','Cli C','Cli D','Cli E'],
+                [10200,8600,9400,7200,6200],
+                [8100,6200,7800,5900,4900]
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Execução de Contratos</div>
+              ${donut([
+                {label:'Carregado',val:74,color:'#1d8cf8'},
+                {label:'Saldo',val:18,color:'#f97316'},
+                {label:'Em negoc.',val:8,color:'#6b7fa3'},
+              ])}
+            </div>
+          </div>
+        </div>`,
+    ]
+  },
+
+  cus: {
+    tag: 'Power BI · Custos · Florestal',
+    title: 'Gestão de Custos — Manutenção & Combustível',
+    sub: '24 páginas · Budget x Realizado · Waterfall · Combo Charts',
+    tabs: ['Resumo Geral','Combustível','Manutenção','Budget x Realizado','Waterfall Saldos','Custo x Produção'],
+    renders: [
+      // Tab 0 — Resumo
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Custo Total Mês','R$ 1,24M','Mai/2024','up')}
+            ${kpi('Budget Mês','R$ 1,18M','▲ R$ 60K acima','down','orange')}
+            ${kpi('Variação %','+ 5,1%','Acima do orçado','down','orange')}
+            ${kpi('Custo/m³','R$ 32,40','↓ vs mês ant.','up','cyan')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Custo Total por Mês — Realizado vs Budget</div>
+              ${barChartDouble(
+                ['Jan','Fev','Mar','Abr','Mai','Jun'],
+                [1080,1120,1190,1150,1240,0],
+                [1100,1100,1150,1150,1180,1200]
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Composição dos Custos</div>
+              ${donut([
+                {label:'Combustível',val:38,color:'#f97316'},
+                {label:'Manutenção',val:32,color:'#1d8cf8'},
+                {label:'Mão de obra',val:18,color:'#00e5c3'},
+                {label:'Outros',val:12,color:'#8b5cf6'},
+              ])}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 1 — Combustível
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Diesel Consumido','84.200 L','Mês atual','up')}
+            ${kpi('Gasolina','12.840 L','Veículos leves','up','cyan')}
+            ${kpi('Custo Diesel','R$ 471K','R$ 5,60/L médio','down','orange')}
+            ${kpi('Litro/m³','4,82 L/m³','Meta: 4,50','down','orange')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Consumo de Diesel por Semana (Litros)</div>
+              ${barChart(['S1','S2','S3','S4','S5','S6','S7','S8'],[19200,21400,20800,22100,19600,23200,21800,20900],'orange')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Consumo por Tipo</div>
+              ${donut([
+                {label:'Diesel S10',val:72,color:'#f97316'},
+                {label:'Diesel S500',val:16,color:'#ef4444'},
+                {label:'Gasolina',val:12,color:'#eab308'},
+              ])}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Consumo por Equipamento — Top 5</div>
+            ${barChart(['Harvester 01','Forwarder 02','Forwarder 01','Caminhão 03','Harvester 02'],[18400,16200,15800,14100,12600],'orange')}
+          </div>
+        </div>`,
+
+      // Tab 2 — Manutenção
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Custo Manutenção','R$ 397K','Mês atual','up')}
+            ${kpi('OS Abertas','84','Ordens de serviço','up','orange')}
+            ${kpi('OS Concluídas','71','↑ 84% finalização','up','cyan')}
+            ${kpi('Custo Médio/OS','R$ 4.726','Por equipamento','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Custo de Manutenção por Equipamento</div>
+              ${barChart(['Harv.01','Harv.02','Fwd.01','Fwd.02','Cam.01','Cam.02'],[84200,71400,62800,58400,42100,36400],'blue')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Tipo de Manutenção</div>
+              ${progressList([
+                {label:'Corretiva',val:42,color:'#ef4444'},
+                {label:'Preventiva',val:34,color:'#00e5c3'},
+                {label:'Preditiva',val:14,color:'#1d8cf8'},
+                {label:'MEI / Serv. ext.',val:10,color:'#8b5cf6'},
+              ], 84)}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 3 — Budget x Realizado
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Budget Acumulado','R$ 5,73M','Jan–Mai','up')}
+            ${kpi('Realizado Acum.','R$ 5,78M','Jan–Mai','down','orange')}
+            ${kpi('Variação Acum.','+ R$ 50K','0,9% acima','down','orange')}
+            ${kpi('Forecast Anual','R$ 14,1M','Projeção base atual','up','cyan')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box">
+              <div class="chart-label">Budget vs Realizado por Centro de Custo</div>
+              ${barChartDouble(
+                ['Corte','Baldeio','Transporte','Manutenção','Administrativo'],
+                [1240,980,1420,860,480],
+                [1280,1010,1390,900,460]
+              )}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Desvio por Categoria</div>
+            ${table(
+              ['Categoria','Budget','Realizado','Desvio R$','Desvio %'],
+              [
+                ['Combustível','R$ 420K','R$ 471K','+ R$ 51K',{t:'+12,1%',s:'s-red'}],
+                ['Manutenção','R$ 410K','R$ 397K','- R$ 13K',{t:'-3,2%',s:'s-green'}],
+                ['Mão de obra','R$ 220K','R$ 218K','- R$ 2K',{t:'-0,9%',s:'s-green'}],
+                ['Serv. Externos','R$ 130K','R$ 154K','+ R$ 24K',{t:'+18,5%',s:'s-red'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 4 — Waterfall
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Saldo Inicial','R$ 2,10M','Jan/2024','up','cyan')}
+            ${kpi('Entradas','+ R$ 4,82M','Receitas período','up')}
+            ${kpi('Saídas','- R$ 5,78M','Custos período','down','orange')}
+            ${kpi('Saldo Atual','R$ 1,14M','Mai/2024','down','orange')}
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Waterfall — Fluxo de Saldo Mensal 2024</div>
+            <div class="waterfall-bar">
+              ${wfBar('Jan',72,'tot')}
+              ${wfBar('+ Rec',60,'pos')}
+              ${wfBar('- Cus',48,'neg')}
+              ${wfBar('Fev',70,'tot')}
+              ${wfBar('+ Rec',55,'pos')}
+              ${wfBar('- Cus',52,'neg')}
+              ${wfBar('Mar',62,'tot')}
+              ${wfBar('+ Rec',65,'pos')}
+              ${wfBar('- Cus',58,'neg')}
+              ${wfBar('Abr',60,'tot')}
+              ${wfBar('+ Rec',58,'pos')}
+              ${wfBar('- Cus',62,'neg')}
+              ${wfBar('Mai',46,'tot')}
+            </div>
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Evolução do Saldo (R$ mil)</div>
+              ${barChart(['Jan','Fev','Mar','Abr','Mai'],[2100,1940,1820,1680,1140],'blue')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Composição das Saídas</div>
+              ${donut([
+                {label:'Combustível',val:38,color:'#f97316'},
+                {label:'Manutenção',val:32,color:'#1d8cf8'},
+                {label:'MO',val:18,color:'#00e5c3'},
+                {label:'Outros',val:12,color:'#8b5cf6'},
+              ])}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 5 — Custo x Produção
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Produção Mês','25.840 m³','Realizado','up','cyan')}
+            ${kpi('Custo Total','R$ 1,24M','Mês atual','up')}
+            ${kpi('Custo/m³','R$ 32,40','↓ R$ 1,20 vs ant.','up')}
+            ${kpi('Litro/m³ Diesel','4,82','Meta: 4,50','down','orange')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Custo por m³ — Evolução Mensal</div>
+              ${barChart(['Jan','Fev','Mar','Abr','Mai'],[35.2,34.8,33.9,33.6,32.4],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Performance por Equip.</div>
+              ${progressList([
+                {label:'Harvester 01',val:88,color:'#00e5c3'},
+                {label:'Forwarder 01',val:82,color:'#1d8cf8'},
+                {label:'Forwarder 02',val:76,color:'#eab308'},
+                {label:'Harvester 02',val:70,color:'#f97316'},
+              ], 100)}
+            </div>
+          </div>
+        </div>`,
+    ]
+  },
+
+  flo: {
+    tag: 'Power BI · Produção Florestal',
+    title: 'Produção Florestal MA — 3P',
+    sub: '17 páginas · KPIs DM%/EO%/IU% · Rose Donut · Pareto · Projeção de Cenários',
+    tabs: ['KPIs Gerais','Corte','Baldeio','Paradas / Pareto','Projeção Cenários','Clima & Histórico'],
+    renders: [
+      // Tab 0 — KPIs
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpiGauge('DM%','89,4%','Disponib. Mecânica')}
+            ${kpiGauge('EO%','78,2%','Eficiência Operacional')}
+            ${kpiGauge('IU%','82,6%','Índice de Utilização')}
+            ${kpi('M³ Cortado','18.240 m³','Mês atual','up','cyan')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Produção Diária de m³ — Maio/2024</div>
+              ${barChart(['01','03','05','07','09','11','13','15','17','19','21','23','25'],[820,750,890,680,920,840,790,870,910,800,860,780,920],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Produção por Frente</div>
+              ${donut([
+                {label:'Frente 01',val:42,color:'#1d8cf8'},
+                {label:'Frente 02',val:35,color:'#00e5c3'},
+                {label:'Frente 03',val:23,color:'#f97316'},
+              ])}
+            </div>
+          </div>
+          <div class="db-row">
+            ${kpi('M³/Hr Corte','48,2','Meta: 45,0','up','cyan')}
+            ${kpi('M³/Hr Baldeio','62,4','Meta: 60,0','up','cyan')}
+            ${kpi('Horas Trabalhadas','2.184 h','Mês','up')}
+            ${kpi('Estoque em Pé','184.600 m³','Inventário','up')}
+          </div>
+        </div>`,
+
+      // Tab 1 — Corte
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('m³ Cortado','18.240','Mês atual','up','cyan')}
+            ${kpi('Produtividade','48,2 m³/hr','↑ vs meta','up')}
+            ${kpi('DM% Harvesters','89,4%','Disponib. mecânica','up')}
+            ${kpi('Horas Cortando','1.248 h','Horas produtivas','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">m³ Cortado por Harvester</div>
+              ${barChart(['Harv. 01','Harv. 02','Harv. 03','Harv. 04'],[5840,4920,4180,3300],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">DM% por Equipamento</div>
+              ${progressList([
+                {label:'Harvester 01',val:94,color:'#00e5c3'},
+                {label:'Harvester 02',val:90,color:'#1d8cf8'},
+                {label:'Harvester 03',val:87,color:'#eab308'},
+                {label:'Harvester 04',val:82,color:'#f97316'},
+              ], 100)}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 2 — Baldeio
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('m³ Baldeado','17.980','Mês atual','up','cyan')}
+            ${kpi('Produtividade','62,4 m³/hr','↑ vs meta 60','up')}
+            ${kpi('DM% Forwarders','86,2%','Disponib. mecânica','up')}
+            ${kpi('Viagens Realizadas','2.840','Total do mês','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">m³ Baldeado por Forwarder</div>
+              ${barChart(['Fwd. 01','Fwd. 02','Fwd. 03','Fwd. 04','Fwd. 05'],[4200,3980,3640,3200,2960],'blue')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Eficiência por Operador</div>
+              ${progressList([
+                {label:'Op. Fernandes',val:94,color:'#00e5c3'},
+                {label:'Op. Santos',val:88,color:'#1d8cf8'},
+                {label:'Op. Oliveira',val:84,color:'#eab308'},
+                {label:'Op. Lima',val:79,color:'#f97316'},
+              ], 100)}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 3 — Paradas / Pareto
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Total Horas Paradas','284 h','Mês atual','down','orange')}
+            ${kpi('Causa Principal','Manutenção Corr.','48% das paradas','down','orange')}
+            ${kpi('Impacto Produção','- 2.840 m³','Perdido em paradas','down')}
+            ${kpi('Meta Paradas','< 240 h','Desvio: + 44h','down','orange')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Pareto de Paradas — Causas Principais</div>
+              ${barChart(
+                ['Manut. Corr.','Chuva','Falta Oper.','Setup','Manut. Prev.','Aguard. Peça','Outros'],
+                [136,58,34,22,16,12,6],'orange'
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Tipo de Parada</div>
+              ${donut([
+                {label:'Manutenção',val:54,color:'#ef4444'},
+                {label:'Clima',val:20,color:'#1d8cf8'},
+                {label:'Operacional',val:16,color:'#eab308'},
+                {label:'Outros',val:10,color:'#6b7fa3'},
+              ])}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 4 — Projeção Cenários
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Realizado Mês','18.240 m³','Até 23/05','up','cyan')}
+            ${kpi('Projeção Otimista','26.400 m³','DM% 92% · Sem chuva','up')}
+            ${kpi('Projeção Base','24.200 m³','DM% 89% · Normal','up')}
+            ${kpi('Projeção Pessim.','21.800 m³','DM% 85% · Chuva','down','orange')}
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Projeção de Produção — Cenários para o Mês</div>
+            ${barChart(
+              ['Realizado','Otimista','Base','Pessimista','Meta Contrato'],
+              [18240,26400,24200,21800,23000],'cyan'
+            )}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Probabilidade dos Cenários</div>
+              ${progressList([
+                {label:'Cenário Base',val:65,color:'#1d8cf8'},
+                {label:'Cenário Otimista',val:20,color:'#00e5c3'},
+                {label:'Cenário Pessimista',val:15,color:'#f97316'},
+              ], 100)}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Atingimento da Meta Histórico</div>
+              ${barChart(['Jan','Fev','Mar','Abr','Mai*'],[102,98,105,96,91],'cyan')}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 5 — Clima
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Precipitação Mês','186 mm','Acumulado Mai/24','down','orange')}
+            ${kpi('Dias com Chuva','12 dias','No mês','down','orange')}
+            ${kpi('Temp. Média','28,4°C','Mês atual','up')}
+            ${kpi('Impacto Produção','- 580 m³','Por dia de chuva','down')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Precipitação Diária x Produção (m³)</div>
+              ${areaLine()}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Chuva por Mês (mm)</div>
+              ${barChart(['Jan','Fev','Mar','Abr','Mai'],[142,210,168,95,186],'blue')}
+            </div>
+          </div>
+        </div>`,
+    ]
+  },
+
+  tra: {
+    tag: 'Power BI · Logística · Transporte',
+    title: 'Transporte Florestal × Cliente Industrial',
+    sub: '14 páginas · Performance de frota · Scatter · Funnel · Financeiro',
+    tabs: ['Operacional','Eficiência de Frota','Abastecimento','Financeiro','Sazonalidade','Acumulados'],
+    renders: [
+      // Tab 0 — Operacional
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('m³ Entregue','21.480 m³','Mai/2024','up','cyan')}
+            ${kpi('Meta m³','23.000 m³','93,4% atingido','down','orange')}
+            ${kpi('Viagens Realizadas','1.284','No mês','up')}
+            ${kpi('Fator Médio Carga','16,74 m³','Por viagem','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">m³ Entregue por Dia — Maio</div>
+              ${barChart(['01','03','05','07','09','11','13','15','17','19','21','23','25'],[820,740,900,680,860,820,750,880,820,760,840,710,800],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Distribuição por Destino</div>
+              ${donut([
+                {label:'Pátio Cliente A',val:48,color:'#1d8cf8'},
+                {label:'Pátio Cliente B',val:31,color:'#00e5c3'},
+                {label:'Pátio Cliente C',val:21,color:'#f97316'},
+              ])}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Viagens por Caminhão — Top 6</div>
+            ${table(
+              ['Placa','Motorista','Viagens','m³ Transp.','Fator Médio','Status'],
+              [
+                ['TRK-0142','José S.','98','1.620','16,5',{t:'Ativo',s:'s-green'}],
+                ['TRK-0156','Carlos M.','94','1.580','16,8',{t:'Ativo',s:'s-green'}],
+                ['TRK-0128','Marcos R.','88','1.420','16,1',{t:'Ativo',s:'s-green'}],
+                ['TRK-0167','Pedro L.','82','1.390','16,9',{t:'Manutenção',s:'s-yellow'}],
+                ['TRK-0134','Antonio F.','76','1.240','16,3',{t:'Ativo',s:'s-green'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 1 — Eficiência
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Fator Médio Frota','16,74 m³','Carga por viagem','up','cyan')}
+            ${kpi('Melhor Fator','18,4 m³','TRK-0142','up')}
+            ${kpi('OTD — No Prazo','94,2%','Entregas no prazo','up')}
+            ${kpi('Km Médio/Viagem','82 km','Distância média','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box">
+              <div class="chart-label">Fator de Carregamento por Placa</div>
+              ${barChart(['TRK-0142','TRK-0156','TRK-0128','TRK-0167','TRK-0134','TRK-0149','TRK-0163'],[18.4,17.8,17.2,16.9,16.3,15.8,14.9],'cyan')}
+            </div>
+            <div class="chart-box">
+              <div class="chart-label">Eficiência Semanal (%)</div>
+              ${barChart(['S1','S2','S3','S4','S5','S6','S7','S8'],[91,94,88,96,92,95,89,93],'blue')}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 2 — Abastecimento
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Total Abastecido','62.840 L','Diesel — Mês','up')}
+            ${kpi('Custo Total','R$ 351K','Combustível','down','orange')}
+            ${kpi('Média L/100km','42,8 L','Consumo médio','down','orange')}
+            ${kpi('Maior Consumo','TRK-0163','52,4 L/100km','down','orange')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Abastecimento por Placa (Litros)</div>
+              ${barChart(['TRK-0142','TRK-0156','TRK-0128','TRK-0167','TRK-0134','TRK-0163'],[8240,7980,7620,7140,6820,6480],'orange')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Consumo L/100km por Placa</div>
+              ${progressList([
+                {label:'TRK-0142',val:38,color:'#00e5c3'},
+                {label:'TRK-0156',val:41,color:'#1d8cf8'},
+                {label:'TRK-0134',val:44,color:'#eab308'},
+                {label:'TRK-0163',val:52,color:'#ef4444'},
+              ], 60)}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 3 — Financeiro
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Faturamento Mês','R$ 842K','Mai/2024','up','cyan')}
+            ${kpi('Valor a Receber','R$ 218K','Aberto','down','orange')}
+            ${kpi('Custo Operacional','R$ 614K','Mês atual','down')}
+            ${kpi('Margem Estimada','27,1%','↑ vs mês ant.','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Faturamento x Custo — Mensal</div>
+              ${barChartDouble(
+                ['Jan','Fev','Mar','Abr','Mai'],
+                [780,820,760,890,842],
+                [580,605,568,648,614]
+              )}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Composição do Custo</div>
+              ${donut([
+                {label:'Combustível',val:57,color:'#f97316'},
+                {label:'Manutenção',val:24,color:'#1d8cf8'},
+                {label:'Motoristas',val:12,color:'#00e5c3'},
+                {label:'Outros',val:7,color:'#6b7fa3'},
+              ])}
+            </div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-label">Previsão de Recebimentos</div>
+            ${table(
+              ['Competência','Nota Fiscal','Valor','Vencimento','Status'],
+              [
+                ['Mai/2024','NF-004821','R$ 84.200','25/05',{t:'A vencer',s:'s-blue'}],
+                ['Mai/2024','NF-004748','R$ 72.400','28/05',{t:'A vencer',s:'s-blue'}],
+                ['Abr/2024','NF-004612','R$ 61.800','15/05',{t:'Recebido',s:'s-green'}],
+                ['Abr/2024','NF-004580','R$ 48.600','10/05',{t:'Recebido',s:'s-green'}],
+              ]
+            )}
+          </div>
+        </div>`,
+
+      // Tab 4 — Sazonalidade
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('Melhor Mês','Março','1.480 viagens','up','cyan')}
+            ${kpi('Pior Mês','Fevereiro','980 viagens','down','orange')}
+            ${kpi('Impacto Chuva','- 18%','Produtividade','down','orange')}
+            ${kpi('Dias Úteis Médios','22 dias','Mês operacional','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">Correlação Chuva x m³ Transportado</div>
+              ${areaLine()}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">m³ por Trimestre</div>
+              ${barChart(['Q1 2023','Q2 2023','Q3 2023','Q4 2023','Q1 2024'],[62400,54200,68800,71200,64600],'blue')}
+            </div>
+          </div>
+        </div>`,
+
+      // Tab 5 — Acumulados
+      () => `
+        <div class="db-grid">
+          <div class="db-row">
+            ${kpi('m³ Acumulado','98.420 m³','Jan–Mai/2024','up','cyan')}
+            ${kpi('Viagens Acum.','5.824','Jan–Mai/2024','up')}
+            ${kpi('Fat. Acumulado','R$ 4,09M','Jan–Mai/2024','up')}
+            ${kpi('Meta Anual','240.000 m³','41% atingido','up')}
+          </div>
+          <div class="db-row">
+            <div class="chart-box" style="flex:2">
+              <div class="chart-label">m³ Acumulado por Mês — 2024</div>
+              ${barChart(['Janeiro','Fevereiro','Março','Abril','Maio'],[18200,16400,22400,21940,21480],'cyan')}
+            </div>
+            <div class="chart-box" style="flex:1">
+              <div class="chart-label">Atingimento da Meta</div>
+              ${progressList([
+                {label:'m³ Realizado',val:41,color:'#00e5c3'},
+                {label:'Faturamento',val:48,color:'#1d8cf8'},
+                {label:'Viagens',val:44,color:'#eab308'},
+              ], 100)}
+            </div>
+          </div>
+        </div>`,
+    ]
+  },
+};
+
+// ─── Helper renderers ───
+function kpi(label, val, sub, dir='up', color='blue') {
+  const colorMap = {blue:'var(--blue)',cyan:'var(--cyan)',orange:'var(--orange)'};
+  const c = colorMap[color] || 'var(--blue)';
+  return `<div class="kpi-box">
+    <div class="kpi-box-label">${label}</div>
+    <div class="kpi-box-val" style="color:${c}">${val}</div>
+    <div class="kpi-box-delta ${dir}">${dir==='up'?'▲':'▼'} ${sub}</div>
+  </div>`;
+}
+function kpiGauge(label, val, sub) {
+  const pct = parseFloat(val);
+  const r=40, cx=60, cy=55, sa=-Math.PI*0.8, ea=Math.PI*0.8;
+  const arc = (p)=>{const a=sa+(ea-sa)*p; return `${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`;};
+  const color = pct>=90?'#22c55e':pct>=80?'#00e5c3':pct>=70?'#eab308':'#ef4444';
+  return `<div class="kpi-box" style="text-align:center">
+    <div class="kpi-box-label">${label}</div>
+    <svg width="120" height="70" viewBox="0 0 120 70" style="margin:0 auto;display:block">
+      <path d="M ${arc(0)} A ${r} ${r} 0 1 1 ${arc(1)}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M ${arc(0)} A ${r} ${r} 0 1 1 ${arc(pct/100)}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:${color};margin-top:-8px">${val}</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text2);margin-top:2px">${sub}</div>
+  </div>`;
+}
+function barChart(labels, vals, color='blue') {
+  const max = Math.max(...vals);
+  const colorMap = {blue:'',cyan:' cyan-bar',orange:' orange-bar'};
+  const cls = colorMap[color]||'';
+  return `<div class="bar-chart">${labels.map((l,i)=>`
+    <div class="bar-col">
+      <div class="bar-val">${vals[i]}</div>
+      <div class="bar-body${cls}" style="height:${Math.round((vals[i]/max)*80)}px"></div>
+      <div class="bar-xlabel">${l}</div>
+    </div>`).join('')}</div>`;
+}
+function barChartDouble(labels, vals1, vals2) {
+  const max = Math.max(...vals1,...vals2);
+  return `<div style="display:flex;gap:4px;align-items:flex-end;height:110px">
+    ${labels.map((l,i)=>`
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1">
+      <div class="bar-val" style="font-size:8px">${vals1[i]||'-'}</div>
+      <div style="display:flex;align-items:flex-end;gap:2px;width:100%">
+        <div class="bar-body" style="flex:1;height:${vals1[i]?Math.round((vals1[i]/max)*72):0}px"></div>
+        <div class="bar-body orange-bar" style="flex:1;height:${vals2[i]?Math.round((vals2[i]/max)*72):0}px"></div>
+      </div>
+      <div class="bar-xlabel">${l}</div>
+    </div>`).join('')}
+  </div>
+  <div style="display:flex;gap:12px;margin-top:8px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue)">■ Realizado</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--orange)">■ Budget / Meta</span>
+  </div>`;
+}
+function donut(items) {
+  const total = items.reduce((s,i)=>s+i.val,0);
+  let offset=0; const r=32, cx=40, cy=40, circ=2*Math.PI*r;
+  const slices = items.map(item=>{
+    const pct=item.val/total, stroke=pct*circ, gap=circ-stroke;
+    const rot=offset*360/total-90;
+    offset+=item.val;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${item.color}" stroke-width="12"
+      stroke-dasharray="${stroke} ${gap}" transform="rotate(${rot} ${cx} ${cy})" stroke-linecap="butt"/>`;
+  });
+  return `<div class="donut-wrap">
+    <svg width="80" height="80" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="12"/>
+      ${slices.join('')}
+    </svg>
+    <div class="donut-legend">${items.map(i=>`
+      <div class="legend-item"><div class="legend-dot" style="background:${i.color}"></div>${i.label}: ${i.val}%</div>`).join('')}
+    </div>
+  </div>`;
+}
+function table(headers, rows) {
+  return `<table class="table-mock">
+    <thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${r.map(c=>typeof c==='object'
+      ?`<td><span class="status-badge ${c.s}">${c.t}</span></td>`
+      :`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>`;
+}
+function progressList(items, total) {
+  return `<div class="progress-list">${items.map(i=>`
+    <div>
+      <div class="prog-item-lbl"><span>${i.label}</span><span>${i.val}${total===100?'%':''}</span></div>
+      <div class="prog-bar-track">
+        <div class="prog-bar-fill" style="width:${Math.round((i.val/total)*100)}%;background:${i.color}"></div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function wfBar(label, h, type) {
+  return `<div class="wf-col">
+    <div class="wf-bar ${type}" style="height:${h}px"></div>
+    <div class="wf-label">${label}</div>
+  </div>`;
+}
+function areaLine() {
+  const pts1=[20,35,28,50,42,38,55,48,60,45,52,40,58];
+  const pts2=[80,65,72,50,60,64,44,52,38,56,48,62,42];
+  const w=400,h=80,n=pts1.length;
+  const x=(i)=>Math.round((i/(n-1))*w);
+  const y=(v)=>Math.round(h-1-(v/100)*(h-4));
+  const poly1=pts1.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  const poly2=pts2.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  const area1=`0,${h} `+poly1+` ${w},${h}`;
+  const area2=`0,${h} `+poly2+` ${w},${h}`;
+  return `<div class="area-chart">
+    <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1d8cf8" stop-opacity="0.3"/><stop offset="100%" stop-color="#1d8cf8" stop-opacity="0"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316" stop-opacity="0.25"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></linearGradient>
+      </defs>
+      <polygon points="${area1}" fill="url(#g1)"/>
+      <polygon points="${area2}" fill="url(#g2)"/>
+      <polyline points="${poly1}" fill="none" stroke="#1d8cf8" stroke-width="1.5"/>
+      <polyline points="${poly2}" fill="none" stroke="#f97316" stroke-width="1.5" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+  <div style="display:flex;gap:14px;margin-top:6px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--blue)">— Produção</span>
+    <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--orange)">- - Chuva</span>
+  </div>`;
+}
+
+// ─── Modal state ───
+let currentProject = null, currentTab = 0;
+
+function openModal(key) {
+  currentProject = PROJECTS[key];
+  currentTab = 0;
+  renderModal();
+  document.getElementById('proj-modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalDirect() {
+  document.getElementById('proj-modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('proj-modal')) closeModalDirect();
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModalDirect(); });
+
+function renderModal() {
+  const p = currentProject;
+  document.getElementById('m-tag').textContent = p.tag;
+  document.getElementById('m-title').textContent = p.title;
+  document.getElementById('m-sub').textContent = p.sub;
+  // tabs
+  document.getElementById('m-tabs').innerHTML = p.tabs.map((t,i)=>
+    `<button class="m-tab ${i===currentTab?'active':''}" onclick="setTab(${i})">${t}</button>`
+  ).join('');
+  // canvas
+  document.getElementById('m-canvas').innerHTML = p.renders[currentTab]();
+  document.getElementById('m-tab-indicator').textContent = `${currentTab+1} / ${p.tabs.length}`;
+}
+function setTab(i) { currentTab=i; renderModal(); }
+function nextTab() { if(currentProject && currentTab<currentProject.tabs.length-1){currentTab++;renderModal();} }
+function prevTab() { if(currentProject && currentTab>0){currentTab--;renderModal();} }
+</script>
+
+<script>
+// ─── Modais ERP Sankhya ───
+function sankhyaOpenModal(id) {
+  const el = document.getElementById('sankhya-modal-' + id);
+  if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function sankhyaCloseModal(id) {
+  const el = document.getElementById('sankhya-modal-' + id);
+  if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+}
+function sankhyaSwitchTab(modal, tab, btn) {
+  const modalEl = document.getElementById('sankhya-modal-' + modal);
+  if (!modalEl) return;
+  modalEl.querySelectorAll('.sankhya-tab-panel').forEach(p => p.classList.remove('active'));
+  modalEl.querySelectorAll('.sankhya-tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('sankhya-' + modal + '-' + tab);
+  if (panel) panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+// Fechar clicando no overlay
+document.querySelectorAll('.sankhya-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) {
+      const id = this.id.replace('sankhya-modal-', '');
+      sankhyaCloseModal(id);
+    }
+  });
+});
+// Fechar com ESC (adicional ao ESC do modal Power BI)
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.sankhya-overlay.open').forEach(el => {
+      sankhyaCloseModal(el.id.replace('sankhya-modal-', ''));
+    });
+  }
+});
+</script>
+</body>
+</html>
